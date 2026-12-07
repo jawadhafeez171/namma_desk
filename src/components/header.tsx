@@ -50,6 +50,7 @@ export function Header() {
     <Link prefetch={false} className="all-link" href="/services/" onClick={close}>Explore all services</Link>
    </div></details>
    {[['/pricing/', 'Pricing'], ['/areas/', 'Areas we serve'], ['/guides/', 'Guides'], ['/about/', 'About']].map(([href, label]) => <Link prefetch={false} key={href} href={href} aria-current={pathname.replace(/\/$/, '') === href.replace(/\/$/, '') ? 'page' : undefined} onClick={close}>{label}</Link>)}
+   {phone && <a className="header-phone" href={`tel:${phone}`}><Phone size={17} aria-hidden/><span className="sr-only">Call </span>{phoneDisplay}</a>}
    <Link prefetch={false} className="button nav-contact" href="/contact/" onClick={close}>Contact us</Link>
   </nav></div></header>;
 }

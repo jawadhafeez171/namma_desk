@@ -345,6 +345,8 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
  .back-to-top{right:28px;bottom:calc(24px + 48px + 10px + 48px + 10px)}
  .header-phone{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;font-weight:700;font-size:.9375rem;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
  .header-phone svg{color:var(--blue)}
+ /* The copy inside the nav is for desktop only; keep it out of the tablet menu. */
+ .nav>a.header-phone{display:none}
  .price-panel .contact-actions{display:flex}
  .hero-fee-note{display:block}
  .doorstep-media{display:flex}
@@ -456,7 +458,9 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
  .brand{--logo-h:40px}
  .brand-lockup{--wm-h:24px;--tag-size:.875rem;column-gap:9px}
  .menu-toggle{display:none}
- .header-phone{margin-right:12px}
+ /* On desktop the number moves into the nav, beside Contact us. */
+ .nav-row>.header-phone{display:none}
+ .nav>a.header-phone{display:inline-flex;margin-left:0;font-weight:700;color:var(--navy)}
  .nav,.nav.open{display:flex;flex-direction:row;align-items:center;position:static;gap:26px;padding:0;border:0;box-shadow:none;max-height:none;overflow:visible;background:none}
  .nav>a:not(.button),.services-menu>summary{min-height:44px;font-size:.9375rem;border:0}
  .services-menu>summary{gap:6px}
@@ -575,4 +579,4 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media(min-width:1000px) and (max-width:1199px){.nav-row{gap:12px}.nav,.nav.open{gap:14px}.nav>a:not(.button),.services-menu>summary{font-size:.875rem}.brand-lockup{--wm-h:21px;--tag-size:.8125rem}.nav .nav-contact{padding-inline:16px}.header-phone{margin-right:4px;font-size:.875rem}.header-phone svg{display:none}}
+@media(min-width:1000px) and (max-width:1199px){.nav-row{gap:12px}.nav,.nav.open{gap:14px}.nav>a:not(.button),.services-menu>summary{font-size:.875rem}.brand-lockup{--wm-h:21px;--tag-size:.8125rem}.nav .nav-contact{padding-inline:16px}.header-phone{font-size:.875rem}.header-phone svg{display:none}}
