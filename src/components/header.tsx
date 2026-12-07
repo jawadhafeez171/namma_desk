@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { Brand } from './ui';
+import { phone, phoneDisplay } from '@/lib/services';
 
 const closeDetails = (root: HTMLElement | null) => root?.querySelectorAll('details[open]').forEach(detail => detail.removeAttribute('open'));
 
@@ -38,6 +39,7 @@ export function Header() {
  }, [open]);
 
  return <header className="header" ref={headerRef}><div className="container nav-row"><Brand tagline/>
+  {phone && <a className="header-phone" href={`tel:${phone}`}><Phone size={17} aria-hidden/><span className="sr-only">Call </span>{phoneDisplay}</a>}
   <button ref={toggleRef} className="menu-toggle" aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
   <nav ref={navRef} id="main-nav" aria-label="Main navigation" className={open ? 'nav open' : 'nav'}
    onClick={event => { if ((event.target as HTMLElement).closest('a')) closeDetails(event.currentTarget); }}

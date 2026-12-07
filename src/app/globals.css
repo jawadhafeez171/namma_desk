@@ -267,6 +267,10 @@ footer{border-top:1px solid var(--line);padding-block:40px 188px;background:var(
 .mobile-contact :is(.wa-label,.call-label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mobile-contact .whatsapp svg{width:24px;height:24px}
 .mobile-contact .secondary svg{width:19px;height:19px}
+/* The floating call button is icon-only at every width, even where other call buttons show the number. */
+.mobile-contact .call-number{display:none}
+.mobile-contact .call-label{display:inline}
+.header-phone{display:none}
 /* Every call button is yellow, wherever it sits (including on the dark prices band), so it reads as the same action as WhatsApp's green. */
 .contact-actions .button.call{background:var(--call);border-color:var(--call);color:var(--navy)}
 @media(hover:hover){.contact-actions .button.call:hover{background:var(--call-hover);border-color:var(--call-hover)}}
@@ -337,7 +341,10 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
 
 /* ============ Tablet: 700px and up ============ */
 @media(min-width:700px){
- .back-to-top{right:24px;bottom:24px;width:48px;height:48px}
+ .mobile-contact{right:24px;bottom:24px}
+ .back-to-top{right:28px;bottom:calc(24px + 48px + 10px + 48px + 10px)}
+ .header-phone{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;font-weight:700;font-size:.9375rem;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+ .header-phone svg{color:var(--blue)}
  .price-panel .contact-actions{display:flex}
  .hero-fee-note{display:block}
  .doorstep-media{display:flex}
@@ -399,7 +406,8 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
  .footer-grid>div>a:not(.brand){min-height:36px;font-size:.875rem}
  .footer-bottom{flex-direction:row;justify-content:space-between;align-items:start;gap:30px}
  .footer-bottom>span{white-space:nowrap}
- .mobile-contact{display:none}
+ /* Keep the bottom line clear of the floating call and WhatsApp buttons. */
+ .footer-bottom{padding-right:96px}
  .page-content{padding-bottom:72px}
  .page-heading{padding-block:48px 30px}
  .page-heading h1{font-size:2.625rem}
@@ -448,12 +456,14 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
  .brand{--logo-h:40px}
  .brand-lockup{--wm-h:24px;--tag-size:.875rem;column-gap:9px}
  .menu-toggle{display:none}
+ .header-phone{margin-right:12px}
  .nav,.nav.open{display:flex;flex-direction:row;align-items:center;position:static;gap:26px;padding:0;border:0;box-shadow:none;max-height:none;overflow:visible;background:none}
  .nav>a:not(.button),.services-menu>summary{min-height:44px;font-size:.9375rem;border:0}
  .services-menu>summary{gap:6px}
  .mega-menu{position:absolute;top:74px;right:40px;width:560px;grid-template-columns:1fr 1fr;gap:24px;padding:26px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-menu);font-size:.9375rem}
  .mega-menu .all-link{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:10px}
- .nav .nav-contact{margin-top:0;min-height:46px}
+ .nav .nav-contact{margin-top:0;min-height:46px;white-space:nowrap}
+ .nav>a:not(.button){white-space:nowrap}
  .section{padding-block:84px}
  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;padding-block:64px 72px}
  .hero h1{font-size:clamp(3rem,4.2vw,3.5rem);line-height:1.08;letter-spacing:-.035em;margin-top:22px}
@@ -565,3 +575,4 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(min-width:1000px) and (max-width:1199px){.nav-row{gap:12px}.nav,.nav.open{gap:14px}.nav>a:not(.button),.services-menu>summary{font-size:.875rem}.brand-lockup{--wm-h:21px;--tag-size:.8125rem}.nav .nav-contact{padding-inline:16px}.header-phone{margin-right:4px;font-size:.875rem}.header-phone svg{display:none}}
