@@ -6,7 +6,7 @@ const OUT=path.join(__dirname,'..');
 const bold=opentype.loadSync(path.join(__dirname,'jakarta-800.ttf'));
 const semi=opentype.loadSync(path.join(__dirname,'jakarta-600.ttf'));
 // Jacaranda palette: indigo ink, jacaranda purple, lavender fold, rain-tree green for .in.
-const C={navy:'#1d1838',blue:'#6a4cc4',gold:'#ffcf24',goldText:'#2f8a5b',muted:'#5a5670',paper:'#ffffff'};
+const C={navy:'#080f2d',blue:'#2563eb',gold:'#ffb800',goldText:'#e89a00',muted:'#555e72',paper:'#ffffff'};
 // Mark, drawn in a 48 x 56 box: a page with a folded gold corner and three blue lines of text.
 const mark=(x=0,y=0,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">
  <path d="M12 4H26L42 20V46Q42 52 36 52H12Q6 52 6 46V10Q6 4 12 4Z" fill="${C.paper}" stroke="${C.navy}" stroke-width="4.5" stroke-linejoin="round"/>

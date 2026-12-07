@@ -18,20 +18,18 @@ table{border-collapse:collapse}
 */
 /* Colour tokens. Every colour on the site comes from here; the Bangalore drawing has its own small set below. */
 :root{
- /* Jacaranda palette. Token names are older than the palette: --navy is indigo ink, --blue is jacaranda purple,
-    --gold is a brighter jacaranda purple and --cream is a lavender wash. WhatsApp buttons keep WhatsApp green. */
- --navy:#1d1838;--navy-hover:#342c62;--blue:#5a3bb8;--green:#16874b;--green-hover:#106c3b;--call:#ffcf24;--call-hover:#f2bd00;
- --gold:#7a5cd6;--gold-light:#d6c8f7;--gold-pale:#e7defb;--gold-tint:#f4f0fc;--gold-deep:#4a2fa3;
- --ink:#1d1838;--ink-2:#38344f;--muted:#47435d;--soft:#545069;--icon:#68637e;
- --paper:#fff;--paper-warm:#fbfaff;--cream:#f6f3fc;--cream-deep:#ece6f8;--ice:#f1edfc;--disabled:#ebe9f0;
- --line:#dcd6e8;--line-strong:#bfb6d6;--line-hover:#9d93b8;--line-warm:#e4dcf5;
- --warm-ink:#4a3f73;--warm-ink-strong:#2e2652;
- --on-navy:#ebe6f7;--on-navy-soft:#cfc7e6;--on-navy-muted:#bdb4da;--on-navy-line:#5d5484;--on-navy-glass:#ffffff0d;--on-navy-rule:#ffffff1f;
+ --navy:#080f2d;--navy-hover:#1d2c65;--blue:#2563eb;--green:#16874b;--green-hover:#106c3b;--call:#ffcf24;--call-hover:#f2bd00;
+ --gold:#ffb800;--gold-light:#ffd166;--gold-pale:#ffe6a0;--gold-tint:#fff4d9;--gold-deep:#7a5200;
+ --ink:#080f2d;--ink-2:#353d50;--muted:#434b5e;--soft:#4d5568;--icon:#5c6476;
+ --paper:#fff;--paper-warm:#fffdf9;--cream:#fdf8ef;--cream-deep:#f8efdc;--ice:#eef4ff;--disabled:#ecebe7;
+ --line:#dcd6ca;--line-strong:#c9c1b1;--line-hover:#a89f8c;--line-warm:#f0e2c2;
+ --warm-ink:#4d4535;--warm-ink-strong:#332d1f;
+ --on-navy:#eef1f8;--on-navy-soft:#d3dae9;--on-navy-muted:#c3cce0;--on-navy-line:#66738f;--on-navy-glass:#ffffff0d;--on-navy-rule:#ffffff1f;
  --obc:#7c51bd;--obc-tint:#f3effc;--rental:#1f7d5f;--rental-tint:#e8f6ef;
  --radius:18px;--radius-sm:12px;
- --shadow:0 1px 2px #1d18380a,0 8px 24px #1d18380d;
- --shadow-menu:0 24px 50px #1d183818;
- --shadow-drop:0 16px 24px #1d18380d;
+ --shadow:0 1px 2px #080f2d0a,0 8px 24px #080f2d0d;
+ --shadow-menu:0 24px 50px #080f2d18;
+ --shadow-drop:0 16px 24px #080f2d0d;
  --gutter:18px;
  --sans:var(--font-kannada),var(--font-body),system-ui,sans-serif;
  --display:var(--font-kannada),var(--font-display),system-ui,sans-serif;
@@ -132,7 +130,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero-fee-note{display:none;font-size:.875rem;color:var(--soft);margin-top:12px}
 /* Quote slip: the paper record of what we agree before work starts. Notches and a perforation split it into
    a slip and a stub; the drop-shadow sits on the wrapper so it follows the notched outline. */
-.quote-slip{width:100%;max-width:440px;filter:drop-shadow(0 1px 1px #1d183814) drop-shadow(0 14px 22px #1d18381f)}
+.quote-slip{width:100%;max-width:440px;filter:drop-shadow(0 1px 1px #080f2d14) drop-shadow(0 14px 22px #080f2d1f)}
 .slip-main,.slip-stub{background:var(--paper)}
 .slip-main{border-radius:10px 10px 0 0;padding:18px 20px 16px;mask:radial-gradient(circle 10px at 0 100%,#0000 97%,#000) top left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 100%,#0000 97%,#000) top right/51% 100% no-repeat}
 .slip-stub{position:relative;display:flex;align-items:center;gap:8px;border-radius:0 0 10px 10px;padding:16px 20px 18px;font-weight:650;font-size:.9375rem;color:var(--ink);mask:radial-gradient(circle 10px at 0 0,#0000 97%,#000) top left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 0,#0000 97%,#000) top right/51% 100% no-repeat}
@@ -142,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .slip-head span+span{font-size:.8125rem;font-weight:700;color:var(--blue)}
 .slip-tabs{display:flex;gap:4px;margin:14px 0 4px;padding:4px;background:var(--cream-deep);border-radius:10px}
 .slip-tabs button{flex:1 1 auto;min-height:44px;padding:6px 8px;border-radius:7px;font-size:.875rem;font-weight:600;color:var(--ink-2);background:transparent;transition:background-color .2s,color .2s,box-shadow .2s}
-.slip-tabs button[aria-pressed=true]{background:var(--paper);color:var(--navy);box-shadow:0 1px 2px #1d18381f,0 0 0 1px var(--line-strong)}
+.slip-tabs button[aria-pressed=true]{background:var(--paper);color:var(--navy);box-shadow:0 1px 2px #080f2d1f,0 0 0 1px var(--line-strong)}
 .slip-rows{margin:0;animation:slip-print .34s cubic-bezier(.16,1,.3,1)}
 .slip-rows>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line-strong)}
 .slip-rows>div:last-child{border-bottom:0;padding-bottom:2px}
@@ -264,7 +262,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 188px;background:var(
    WhatsApp. Their labels stay for screen readers. Page content scrolls underneath. */
 .mobile-contact{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;pointer-events:none}
 .mobile-contact .contact-actions{flex-direction:column-reverse;flex-wrap:nowrap;align-items:flex-end;gap:10px}
-.mobile-contact .button{pointer-events:auto;min-height:48px;border-radius:999px;box-shadow:0 2px 4px #1d183824,0 10px 24px #1d183838}
+.mobile-contact .button{pointer-events:auto;min-height:48px;border-radius:999px;box-shadow:0 2px 4px #080f2d24,0 10px 24px #080f2d38}
 .mobile-contact .button{width:48px;padding:0}
 .mobile-contact :is(.wa-label,.call-label){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mobile-contact .whatsapp svg{width:24px;height:24px}
@@ -274,7 +272,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 188px;background:var(
 @media(hover:hover){.contact-actions .button.call:hover{background:var(--call-hover);border-color:var(--call-hover)}}
 .service-contact{z-index:41}
 /* Back to top: on phones it tops the floating stack (above Call and WhatsApp); from tablet size it sits alone in the corner. */
-.back-to-top{position:fixed;z-index:42;right:max(20px,calc(env(safe-area-inset-right) + 4px));bottom:calc(16px + 48px + 10px + 48px + 10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--paper);border:1px solid var(--line-strong);color:var(--navy);box-shadow:0 2px 4px #1d183824,0 10px 24px #1d183838;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility .2s}
+.back-to-top{position:fixed;z-index:42;right:max(20px,calc(env(safe-area-inset-right) + 4px));bottom:calc(16px + 48px + 10px + 48px + 10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--paper);border:1px solid var(--line-strong);color:var(--navy);box-shadow:0 2px 4px #080f2d24,0 10px 24px #080f2d38;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility .2s}
 .back-to-top.shown{opacity:1;visibility:visible;transform:none}
 @media(hover:hover){.back-to-top:hover{border-color:var(--line-hover);background:var(--cream)}}
 body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
@@ -496,7 +494,7 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
 }
 
 /* Bangalore illustration (tablet and desktop only), with its own small palette */
-.local-art{--sky-sun:#d6c8f7;--tower:#d8d0ee;--tower-top:#8b74d6;--dome:#b3a3e0;--dome-top:#6a4cc4;--ground:#cfe3d6;--label:#2e2652}
+.local-art{--sky-sun:#ffdc75;--tower:#bdcce6;--tower-top:#6d8ec2;--dome:#8da9d4;--dome-top:#5d7da9;--ground:#d7c9a8;--label:#1f416f}
 .city-sun{width:110px;height:110px;border-radius:50%;background:var(--sky-sun);position:absolute;left:38%;top:18px}
 .city-buildings{display:flex;align-items:end;position:absolute;bottom:43px;left:10px;right:10px;gap:10px;justify-content:center;border-bottom:2px solid var(--ground)}
 .city-buildings i{background:repeating-linear-gradient(0deg,transparent 0px,transparent 14px,var(--cream) 14px,var(--cream) 19px),repeating-linear-gradient(90deg,var(--tower) 0px,var(--tower) 15px,var(--cream) 15px,var(--cream) 22px);height:80px;width:42px;border-top:5px solid var(--tower-top)}
@@ -540,11 +538,11 @@ body:has(.service-contact) .mobile-contact:not(.service-contact){display:none}
 @keyframes thread-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes courier-y{0%{transform:translateY(0);opacity:0}10%,86%{opacity:1}100%{transform:translateY(100%);opacity:0}}
 @keyframes courier-x{0%{transform:translateX(0);opacity:0}10%,86%{opacity:1}100%{transform:translateX(100%);opacity:0}}
-@keyframes step-arrive{from{background-color:var(--cream-deep);color:var(--gold-deep);transform:scale(.86)}to{background-color:var(--gold);color:var(--paper);transform:scale(1)}}
+@keyframes step-arrive{from{background-color:var(--cream-deep);color:var(--gold-deep);transform:scale(.86)}to{background-color:var(--gold);color:var(--navy);transform:scale(1)}}
 @keyframes step-delivered{
  0%{background-color:var(--cream-deep);color:var(--gold-deep);transform:scale(.86);box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 50%,transparent)}
- 40%{background-color:var(--gold);color:var(--paper);transform:scale(1.08);box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 50%,transparent)}
- 100%{background-color:var(--gold);color:var(--paper);transform:scale(1);box-shadow:0 0 0 14px color-mix(in srgb,var(--gold) 0%,transparent)}
+ 40%{background-color:var(--gold);color:var(--navy);transform:scale(1.08);box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 50%,transparent)}
+ 100%{background-color:var(--gold);color:var(--navy);transform:scale(1);box-shadow:0 0 0 14px color-mix(in srgb,var(--gold) 0%,transparent)}
 }
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference) and (min-width:700px){
