@@ -41,7 +41,9 @@ export const servicePrice = (service: Service) => service.price === null ? 'Cont
 export const money = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
 export const launchReady = process.env.NEXT_PUBLIC_LAUNCH_READY === 'true';
 const number = (value: string | undefined) => value && /^\+?[1-9]\d{9,14}$/.test(value) ? value : null;
-export const phone = number(process.env.NEXT_PUBLIC_PHONE);
+/** The business number. Environment variables override it; without this fallback a host with no env vars set builds the site with no call or WhatsApp buttons. */
+const businessNumber = '+919886658462';
+export const phone = number(process.env.NEXT_PUBLIC_PHONE || businessNumber);
 /** The phone number as people write it: +91 98866 58462. */
 export const phoneDisplay = phone && /^\+91\d{10}$/.test(phone) ? `+91 ${phone.slice(3, 8)} ${phone.slice(8)}` : phone;
-export const whatsapp = number(process.env.NEXT_PUBLIC_WHATSAPP);
+export const whatsapp = number(process.env.NEXT_PUBLIC_WHATSAPP || businessNumber.slice(1));
