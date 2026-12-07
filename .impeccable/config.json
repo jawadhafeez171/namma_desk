@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-06T04:09:36.535Z",
+        "reason": "DESIGN-BRIEF.md agreed direction: Inter body text"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-06T04:09:36.729Z",
+        "reason": "DESIGN-BRIEF.md agreed direction: Plus Jakarta Sans headings"
+      }
+    ]
+  }
+}
