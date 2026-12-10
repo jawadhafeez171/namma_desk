@@ -3,45 +3,84 @@ import AxeBuilder from '@axe-core/playwright';
 import {mkdir} from 'node:fs/promises';
 import {services} from '../src/lib/services';
 const routes=['/','/services/','/pricing/','/areas/','/about/','/contact/','/guides/','/privacy/','/terms/','/disclaimer/','/service-policy/',...services.map(s=>`/services/${s.slug}/`)];
+
 test('all public pages render with correct local links and draft indexing',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);expect(await page.title()).toContain('NammaDesk');expect(await page.locator('form,input[type="file"]').count()).toBe(0);const links=await page.locator('a[href^="/"]').evaluateAll(els=>els.map(el=>el.getAttribute('href')));for(const link of links)expect(routes,`${route}: ${link}`).toContain(link);}
  expect(errors).toEqual([]);
 });
-test('English and Kannada search, filters, empty state and reset',async({page})=>{
- await page.goto('/services/');const search=page.getByRole('searchbox');await expect(page.locator('.service-card')).toHaveCount(15);await search.fill('Income certificate help');await expect(page.locator('.service-card')).toHaveCount(1);await expect(page.locator('.service-card')).toContainText('₹1,500');await search.fill('ಬಾಡಿಗೆ');await expect(page.locator('.service-card')).toHaveCount(1);await expect(page.locator('.service-card')).toContainText('Rental agreement');await page.getByRole('button',{name:'Clear search'}).click();await page.getByRole('button',{name:'Certificates',exact:true}).click();await expect(page.locator('.service-card')).toHaveCount(13);await search.fill('unlisted-service');await expect(page.getByRole('heading',{name:'No matching service yet'})).toBeVisible();await page.getByRole('button',{name:'Reset search'}).click();await expect(page.locator('.service-card')).toHaveCount(15);
+
+test('search handles English, Kannada and misspellings; filters, empty state and reset',async({page})=>{
+ await page.goto('/services/');const search=page.getByRole('searchbox');const cards=page.locator('.cards .card');
+ await expect(cards).toHaveCount(15);
+ await search.fill('Income certificate help');await expect(cards.first()).toContainText('Income certificate');await expect(cards.first()).toContainText('₹1,500');
+ await search.fill('ಬಾಡಿಗೆ');await expect(cards).toHaveCount(1);await expect(cards).toContainText('Rental agreement');
+ await search.fill('afidavit');await expect(cards).toHaveCount(1);await expect(cards).toContainText('notarised affidavit');
+ await search.fill('rent agrement');await expect(cards.first()).toContainText('Rental agreement');
+ await page.getByRole('button',{name:'Clear search'}).click();
+ await page.getByRole('button',{name:'Certificates',exact:true}).click();await expect(cards).toHaveCount(13);
+ await page.getByRole('button',{name:'Housing',exact:true}).click();await expect(cards.first()).toBeVisible();
+ await search.fill('unlisted-service');await expect(page.getByRole('heading',{name:/No match/})).toBeVisible();
+ await page.getByRole('button',{name:'Show all services'}).click();await expect(cards).toHaveCount(15);
 });
-test('mobile menu, service navigation, contact targets and FAQ',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('.services-menu summary').click();await page.locator('.mega-menu').getByRole('link',{name:'Rental agreement',exact:true}).click();await expect(page).toHaveURL(/\/services\/rental-agreement\//);await expect(page.getByRole('button',{name:'Open navigation'})).toBeVisible();await expect(page.locator('.price-panel .whatsapp')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);await expect(page.locator('.price-panel a[href^="tel:"]')).toHaveAttribute('href','tel:+919886658462');expect(await page.locator('.price-panel').evaluate(e=>e.getBoundingClientRect().bottom)).toBeLessThan(844);await page.goto('/');await page.getByText('Is NammaDesk a government office?',{exact:true}).click();await expect(page.locator('.faqs details').nth(1)).toHaveAttribute('open','');await expect(page.locator('.mobile-contact')).toBeVisible();
+
+test('homepage shows six popular services and reaches the whole catalogue',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await expect(page.locator('.cards .card')).toHaveCount(6);
+ await expect(page.getByRole('link',{name:/Explore all 15 services/})).toHaveAttribute('href','/services/');
+ await page.getByRole('searchbox').fill('minority');await expect(page.locator('.cards .card')).toHaveCount(1);await expect(page.locator('.cards .card')).toContainText('₹1,500');
+ await page.getByRole('searchbox').fill('civil');await expect(page.locator('.cards .card')).toHaveCount(1);
 });
-test('phone service choices and fees stay easy to reach',async({page})=>{
+
+test('search and the first service cards are in the first phone viewport',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+ await expect(page.getByRole('searchbox')).toBeInViewport();
+ const bar=await page.locator('.contact-bar').boundingBox();const card=await page.locator('.cards .card').first().boundingBox();
+ expect(card!.y+card!.height).toBeLessThanOrEqual(bar!.y);
+});
+
+test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await page.getByRole('button',{name:'Open menu'}).click();await page.locator('#menu-sheet').getByRole('link',{name:'Pricing'}).click();await expect(page).toHaveURL(/\/pricing\//);
+ await expect(page.getByRole('button',{name:'Open menu'})).toBeVisible();
+ await page.goto('/services/income-certificate/');
+ const wa=page.locator('.contact-bar .btn-wa');await expect(wa).toBeVisible();
+ expect(decodeURIComponent((await wa.getAttribute('href'))!)).toBe('https://wa.me/919886658462?text=Hi NammaDesk, I need assistance with an income certificate. Please share the required documents, total charges and process.');
+ await expect(page.locator('.contact-bar a[href^="tel:"]')).toHaveAttribute('href','tel:+919886658462');
+ await expect(page.locator('.price-card')).toContainText('₹1,500');await expect(page.locator('.price-card')).toContainText('Government charges');await expect(page.locator('.price-card')).toContainText('Delivery');
+ const docs=page.locator('details').filter({hasText:'Documents to keep ready'});await docs.locator('summary').click();await expect(docs).toHaveAttribute('open','');
+ await page.goto('/');await page.getByText('Is NammaDesk a government office?',{exact:true}).click();await expect(page.locator('.faq details').last()).toHaveAttribute('open','');
+});
+
+test('Kannada toggle switches labels and service names, and persists',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await page.getByRole('button',{name:'ಕನ್ನಡ'}).click();
+ await expect(page.locator('h1')).toHaveText('ನಿಮ್ಮ ದಾಖಲೆ ಕೆಲಸ, ಸುಲಭವಾಗಿ.');await expect(page.locator('.cards .card').first()).toContainText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ');
+ await page.goto('/services/');await expect(page.locator('.brand-place')).toContainText('ಬೆಂಗಳೂರಿನಲ್ಲಿ');
+ await page.getByRole('button',{name:'English'}).click();await expect(page.locator('.brand-place')).toContainText('Serving Bengaluru');
+});
+
+test('touch targets are at least 44px on phones',async({page})=>{
  for(const width of [320,390]){
   await page.setViewportSize({width,height:844});await page.goto('/');
-  await page.locator('.hero-actions a[href="#find-service"]').click();
-  await expect(page.locator('.service-card').first().locator('.card-price')).toBeInViewport();
-  for(const target of ['.menu-toggle','.filter','.mobile-contact .button']){
-   for(const box of await page.locator(target).evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})))){expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
+  for(const target of ['.menu-toggle','.lang-toggle','.chip','.contact-bar .btn','.search-go','.card']){
+   for(const box of await page.locator(target).evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})))){expect(box.width,target).toBeGreaterThanOrEqual(44);expect(box.height,target).toBeGreaterThanOrEqual(44);}
   }
-  await expect(page.locator('.service-card').first()).toContainText('+ delivery & official fees');
-  await page.locator('.service-card').first().click();await expect(page).toHaveURL(/income-certificate/);await expect(page.locator('.price-panel')).toBeVisible();
  }
 });
+
 test('responsive pages have no horizontal overflow',async({page})=>{
  await mkdir('work/screenshots',{recursive:true});
- for(const width of [320,390,768,1024,1440]){await page.setViewportSize({width,height:900});for(const route of ['/','/services/','/services/income-certificate/','/pricing/','/contact/']){await page.goto(route);await page.evaluate(()=>document.fonts.ready);const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));expect(size.scroll,`${route} at ${width}px`).toBeLessThanOrEqual(size.client);if(route==='/'&&[390,1440].includes(width))await page.screenshot({path:`work/screenshots/home-${width}.png`,fullPage:true});}}
+ for(const width of [320,360,390,430,768,1024,1440]){await page.setViewportSize({width,height:900});for(const route of ['/','/services/','/services/income-certificate/','/services/caste-certificate-civil-contractors/','/pricing/','/contact/','/guides/']){await page.goto(route);await page.evaluate(()=>document.fonts.ready);const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));expect(size.scroll,`${route} at ${width}px`).toBeLessThanOrEqual(size.client);if(route==='/'&&[390,1440].includes(width))await page.screenshot({path:`work/screenshots/home-${width}.png`,fullPage:true});}}
 });
+
 test('main pages meet automated WCAG AA checks',async({page})=>{
- for(const route of ['/','/services/','/services/income-certificate/','/pricing/','/contact/']){await page.goto(route);const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);}
+ for(const route of ['/','/services/','/services/income-certificate/','/services/rental-agreement/','/pricing/','/contact/','/areas/']){await page.goto(route);await page.evaluate(()=>document.fonts.ready);const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);}
 });
-test('new certificates use enquiry pricing and stay discoverable from the short homepage',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');
- await expect(page.locator('.service-card:visible')).toHaveCount(15);
- await page.setViewportSize({width:1280,height:800});await expect(page.locator('.service-card:visible')).toHaveCount(15);await page.setViewportSize({width:390,height:844});
- await page.getByRole('searchbox').fill('minority');await expect(page.locator('.service-card')).toHaveCount(1);await expect(page.locator('.service-card')).toContainText('₹1,500');
- const added=['minority-certificate','caste-certificate','domicile-certificate','residence-certificate','caste-certificate-civil-contractors','birth-certificate','marriage-certificate','ews-certificate','non-creamy-layer-certificate','family-tree-attestation','surviving-family-members-certificate'];
- for(const slug of added){const result=await page.goto(`/services/${slug}/`);expect(result?.status()).toBe(200);await expect(page.locator('.price-panel')).toContainText('₹1,500');await expect(page.locator('.price-panel .whatsapp')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);expect(await page.locator('h1').count()).toBe(1);const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(size.scroll).toBeLessThanOrEqual(size.width);}
- await page.goto('/services/caste-certificate-civil-contractors/');await expect(page.locator('.notice')).toContainText('tender');
- await page.goto('/services/');await page.getByRole('searchbox').fill('civil');await expect(page.locator('.service-card')).toHaveCount(1);
+
+test('every service page keeps its price, contact and caveats',async({page})=>{
+ for(const s of services){const result=await page.goto(`/services/${s.slug}/`);expect(result?.status()).toBe(200);await expect(page.locator('.price-amount')).toHaveText(s.price===600?'₹600':'₹1,500');await expect(page.locator('.contact-bar .btn-wa')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);expect(await page.locator('h1').count()).toBe(1);await expect(page.locator('details').filter({hasText:/important notes/i})).toContainText(s.note.slice(0,40));}
  await page.goto('/pricing/');await expect(page.locator('.pricing-table')).toContainText('₹1,500');await expect(page.locator('.pricing-table')).not.toContainText('₹3,000');await expect(page.locator('.pricing-table')).not.toContainText('Contact for a quote');
 });
+
 test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://nammadesk.in/services/rental-agreement/');});

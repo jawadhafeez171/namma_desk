@@ -1,0 +1,136 @@
+// Presentation and discovery data layered over the service catalogue in services.ts.
+// services.ts stays the source of truth for names, Kannada names, prices, slugs and notes; nothing here changes them.
+import { services, type Service } from './services';
+
+export type Group = 'Certificates' | 'Agreements' | 'Affidavits';
+export type Purpose = 'Education' | 'Employment' | 'Housing' | 'Family';
+export type Tone = 'blue' | 'green' | 'amber' | 'violet' | 'rose' | 'teal' | 'orange' | 'slate';
+
+type Extra = {
+ tone: Tone;
+ purposes: Purpose[];
+ /** Other names, spellings and misspellings people search with, in English, Kannada and transliteration. */
+ aliases: string;
+ /** How the service reads inside "I need assistance with …". */
+ enquiry: string;
+ /** What to keep ready before contacting us. The exact checklist is always confirmed per case. */
+ documents?: string[];
+};
+
+const certificateDocuments = ['Your ID proof, such as Aadhaar', 'Proof of your Bengaluru address', 'The letter, notice or form that asks for this certificate, if you have one'];
+
+const extras: Record<string, Extra> = {
+ 'income-certificate': { tone: 'green', purposes: ['Education', 'Employment'], enquiry: 'an income certificate', aliases: 'income incom aadaya adaya aay salary earnings proof of income certifcate certficate ಆದಾಯ ಆದಾಯದ ವರಮಾನ', documents: ['Your ID proof, such as Aadhaar', 'Proof of your Bengaluru address', 'Details of your household income, such as salary slips', 'The letter or form that asks for this certificate, if you have one'] },
+ 'obc-certificate': { tone: 'violet', purposes: ['Education', 'Employment'], enquiry: 'an OBC certificate', aliases: 'obc o.b.c other backward class classes backward caste category ಹಿಂದುಳಿದ ವರ್ಗ' },
+ 'birth-certificate': { tone: 'rose', purposes: ['Family', 'Education'], enquiry: 'a birth certificate', aliases: 'birth brith janana janan dob date of birth newborn baby child late registration correction ಜನನ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಮಗು', documents: ['Details of the birth: date, place and parents’ names', 'Any hospital record or earlier registration you have', 'ID proof of the parent or applicant'] },
+ 'notarised-affidavit': { tone: 'amber', purposes: ['Employment', 'Housing', 'Family'], enquiry: 'a standard notarised affidavit', aliases: 'affidavit afidavit affadavit affidavid afidavid notary notery notory notarized notarised sworn statement self declaration undertaking stamp paper ಅಫಿಡವಿಟ್ ನೋಟರಿ ಪ್ರಮಾಣ ಪತ್ರ', documents: ['What the affidavit is for', 'The facts or wording it needs to include', 'ID proof of the person making it'] },
+ 'rental-agreement': { tone: 'blue', purposes: ['Housing'], enquiry: 'a rental agreement', aliases: 'rent rental rentel agreement agrement aggrement lease leave and licence license tenancy tenant owner landlord house flat pg karar ಬಾಡಿಗೆ ಕರಾರು ಲೀಸ್ ಮನೆ', documents: ['Owner and tenant names and addresses', 'The property address', 'Rent, deposit, term and any special conditions', 'ID proof of the owner and the tenant'] },
+ 'minority-certificate': { tone: 'teal', purposes: ['Education', 'Employment'], enquiry: 'a minority certificate', aliases: 'minority minorty alpasankhyata religious community ಅಲ್ಪಸಂಖ್ಯಾತ' },
+ 'caste-certificate': { tone: 'violet', purposes: ['Education', 'Employment'], enquiry: 'a caste certificate', aliases: 'caste cast jati jaati community sc st scheduled ಜಾತಿ' },
+ 'domicile-certificate': { tone: 'orange', purposes: ['Education', 'Employment'], enquiry: 'a domicile certificate', aliases: 'domicile domicle domicial native nativity state resident ಡೊಮಿಸೈಲ್ ನಿವಾಸಿ' },
+ 'residence-certificate': { tone: 'teal', purposes: ['Education', 'Employment', 'Housing'], enquiry: 'a residence certificate', aliases: 'residence residency residential address proof vasa vasasthala nivasa ವಾಸ ವಾಸಸ್ಥಳ ನಿವಾಸ' },
+ 'caste-certificate-civil-contractors': { tone: 'slate', purposes: ['Employment'], enquiry: 'a caste certificate for civil contractors', aliases: 'civil contractor contracter tender pwd registration class ಗುತ್ತಿಗೆದಾರ ಟೆಂಡರ್', documents: ['The tender or registration requirement that asks for it', 'Your ID proof, such as Aadhaar', 'Proof of your address'] },
+ 'marriage-certificate': { tone: 'rose', purposes: ['Family'], enquiry: 'a marriage certificate', aliases: 'marriage marrige mariage wedding vivaha maduve registration spouse husband wife ವಿವಾಹ ಮದುವೆ', documents: ['Details of the marriage and both partners', 'ID and address proof of both partners', 'Witness details, if registration needs them'] },
+ 'ews-certificate': { tone: 'green', purposes: ['Education', 'Employment'], enquiry: 'an EWS certificate', aliases: 'ews e.w.s economically weaker section sections quota income and asset ಆರ್ಥಿಕವಾಗಿ ದುರ್ಬಲ' },
+ 'non-creamy-layer-certificate': { tone: 'orange', purposes: ['Education', 'Employment'], enquiry: 'a non-creamy-layer certificate', aliases: 'ncl non creamy noncreamy layer creamylayer obc ನಾನ್ ಕ್ರೀಮಿ' },
+ 'family-tree-attestation': { tone: 'amber', purposes: ['Family'], enquiry: 'a family tree attestation', aliases: 'family tree vamshavruksha vamshavriksha vamsha vruksha vamsavruksha genealogy ವಂಶವೃಕ್ಷ ವಂಶ ವೃಕ್ಷ ಕುಟುಂಬ', documents: ['Details of the family members to include', 'ID proof of the applicant', 'What the document will be used for'] },
+ 'surviving-family-members-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a surviving family members certificate', aliases: 'surviving survivor family members legal heir heirship death pension ಮೃತರ ಕುಟುಂಬ ವಾರಸುದಾರ', documents: ['Details of the deceased and the surviving family members', 'ID proof of the applicant', 'What the certificate will be used for'] },
+};
+
+export const groupOf = (s: Service): Group => s.icon === 'rental' ? 'Agreements' : s.icon === 'affidavit' ? 'Affidavits' : 'Certificates';
+export const extraOf = (s: Service) => extras[s.slug];
+export const documentsOf = (s: Service) => extras[s.slug].documents ?? certificateDocuments;
+/** "Income certificate help" reads as "Income certificate" on cards, where every service is help. */
+export const shortName = (s: Service) => s.name.replace(/ help( for |$)/, '$1');
+
+/** The six services shown first on the homepage. */
+export const popular = ['rental-agreement', 'notarised-affidavit', 'income-certificate', 'caste-certificate', 'birth-certificate', 'obc-certificate'];
+
+export const groups: { id: Group; kn: string }[] = [
+ { id: 'Certificates', kn: 'ಪ್ರಮಾಣಪತ್ರಗಳು' },
+ { id: 'Agreements', kn: 'ಒಪ್ಪಂದಗಳು' },
+ { id: 'Affidavits', kn: 'ಅಫಿಡವಿಟ್‌ಗಳು' },
+];
+export const purposes: { id: Purpose; kn: string }[] = [
+ { id: 'Education', kn: 'ಶಿಕ್ಷಣ' },
+ { id: 'Employment', kn: 'ಉದ್ಯೋಗ' },
+ { id: 'Housing', kn: 'ವಸತಿ' },
+ { id: 'Family', kn: 'ಕುಟುಂಬ' },
+];
+
+/** The WhatsApp message, prefilled for the service the visitor is looking at. */
+export function enquiryMessage(s?: Service) {
+ return `Hi NammaDesk, I need assistance with ${s ? extras[s.slug].enquiry : 'a document'}. Please share the required documents, total charges and process.`;
+}
+
+export function related(s: Service, count = 4) {
+ const group = groupOf(s);
+ const same = services.filter(o => o.slug !== s.slug && groupOf(o) === group && extras[o.slug].purposes.some(p => extras[s.slug].purposes.includes(p)));
+ const rest = services.filter(o => o.slug !== s.slug && !same.includes(o));
+ return [...same, ...rest].slice(0, count);
+}
+
+/* ---------- Search ---------- */
+
+const normalise = (text: string) => text.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+// Words that say nothing about which service is meant. Dropped unless the query has nothing else.
+const filler = new Set(['i', 'a', 'an', 'the', 'for', 'of', 'to', 'my', 'me', 'need', 'want', 'get', 'help', 'with', 'apply', 'certificate', 'certificates', 'certifcate', 'certficate', 'cert', 'ಪ್ರಮಾಣಪತ್ರ', 'ಬೇಕು']);
+
+function distance(a: string, b: string, max: number) {
+ if (Math.abs(a.length - b.length) > max) return max + 1;
+ let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+ for (let i = 1; i <= a.length; i++) {
+  const row = [i];
+  let best = i;
+  for (let j = 1; j <= b.length; j++) {
+   row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+   best = Math.min(best, row[j]);
+  }
+  if (best > max) return max + 1;
+  prev = row;
+ }
+ return prev[b.length];
+}
+
+/** How well one query word matches one catalogue word: 3 exact, 2 prefix, 1 close spelling, 0 none. */
+function wordScore(q: string, word: string) {
+ if (word === q) return 3;
+ if (word.startsWith(q) || (q.length >= 4 && word.includes(q))) return 2;
+ if (q.length >= 4) {
+  const max = q.length >= 7 ? 2 : 1;
+  if (distance(q, word, max) <= max || (word.length > q.length && distance(q, word.slice(0, q.length), max) <= max)) return 1;
+ }
+ return 0;
+}
+
+const index = services.map(s => {
+ const extra = extras[s.slug];
+ return {
+  service: s,
+  name: normalise(`${s.name} ${s.kannada}`).split(' '),
+  other: normalise(`${s.keywords} ${extra.aliases} ${groupOf(s)} ${extra.purposes.join(' ')}`).split(' '),
+ };
+});
+
+/** Matches every word of the query against names, Kannada names, keywords and common misspellings, best first. */
+export function search(query: string): Service[] {
+ const all = normalise(query).split(' ').filter(Boolean);
+ if (!all.length) return services;
+ const words = all.filter(w => !filler.has(w));
+ const terms = words.length ? words : all;
+ return index
+  .map(entry => {
+   let score = 0;
+   for (const term of terms) {
+    const inName = Math.max(0, ...entry.name.map(w => wordScore(term, w)));
+    const inOther = Math.max(0, ...entry.other.map(w => wordScore(term, w)));
+    const best = Math.max(inName * 2, inOther);
+    if (!best) return { entry, score: 0 };
+    score += best;
+   }
+   return { entry, score };
+  })
+  .filter(r => r.score > 0)
+  .sort((a, b) => b.score - a.score)
+  .map(r => r.entry.service);
+}
