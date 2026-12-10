@@ -296,6 +296,14 @@ input{caret-color:var(--blue)}
 .price-rows dd{color:var(--text-2);text-align:right}
 .price-note{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--warm);font-size:.8125rem;font-weight:600;color:var(--navy)}
 .price-note svg{color:var(--wa);flex-shrink:0}
+.options{margin-top:28px}
+.option-list{display:grid;gap:12px;margin-top:12px}
+.option{padding:16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--canvas)}
+.option h3{font-size:1rem;font-weight:700}
+.option-price{margin-top:4px;font-weight:700;color:var(--blue)}
+.option-route{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--warm);border:1px solid var(--line);font-size:.8125rem;font-weight:650;color:var(--navy)}
+.option-docs{margin-top:8px;color:var(--text-2);font-size:.9375rem;line-height:1.6}
+.option-docs strong{color:var(--navy);font-weight:650}
 .service-details{margin-top:12px}
 .acc-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--warm);border:1px solid var(--line);color:var(--navy);flex-shrink:0}
 .service-acc .accordion-body{padding-left:44px}

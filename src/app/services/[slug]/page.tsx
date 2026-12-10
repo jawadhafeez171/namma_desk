@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Check, ClipboardList, Clock, FileText, ListChecks, ShieldAlert, Truck } from 'lucide-react';
+import { Check, ClipboardList, Clock, FileText, ListChecks, Scale, ShieldAlert, Truck } from 'lucide-react';
 import { services, servicePrice, seo, type Service } from '@/lib/services';
-import { documentsOf, extraOf, groupOf, related } from '@/lib/catalogue';
+import { documentsOf, extraOf, groupOf, optionsOf, related } from '@/lib/catalogue';
 import { ContactButtons } from '@/components/contact';
 import { ServiceIcon } from '@/components/service-icon';
 import { ServiceCard } from '@/components/service-card';
@@ -47,6 +47,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
  const schema=[{'@context':'https://schema.org','@type':'Service',name:`${service.name} in Bangalore`,serviceType:service.name,description:seo[slug].description,url:`https://nammadesk.in/services/${service.slug}/`,areaServed:{'@type':'City',name:'Bangalore'},provider:{'@type':'Organization',name:'NammaDesk.in',url:'https://nammadesk.in'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://nammadesk.in/'},{'@type':'ListItem',position:2,name:'Services',item:'https://nammadesk.in/services/'},{'@type':'ListItem',position:3,name:service.name,item:`https://nammadesk.in/services/${service.slug}/`}]}];
  const group=groupOf(service);
  const certificate=group==='Certificates';
+ const options=optionsOf(service);
  const sectionTitle=(Icon:typeof Check,text:string)=><><span className="acc-icon" aria-hidden="true"><Icon size={18}/></span>{text}</>;
 
  return <div className="container service-page"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
@@ -66,14 +67,24 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
       <p className="price-amount tabular">{servicePrice(service)}</p>
      </div>
      <dl className="price-rows">{charges(service).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-     <p className="price-note"><Check size={16} aria-hidden="true"/>You’ll know the full total before any work begins.</p>
+     <p className="price-note"><Check size={16} aria-hidden="true"/>{options?<span>The fee depends on your request; see the options below. You’ll know the full total before any work begins.</span>:'You’ll know the full total before any work begins.'}</p>
     </section>
+
+    {options&&<section className="options" aria-labelledby="options-title">
+     <h2 id="options-title" className="section-title">Choose what you need</h2>
+     <ul className="option-list">{options.map(o=><li key={o.name} className="option">
+      <h3>{o.name}</h3>
+      {o.route&&<p className="option-route"><Scale size={16} aria-hidden="true"/>{o.route}</p>}
+      {o.price&&<p className="option-price tabular">{o.price}</p>}
+      <p className="option-docs"><strong>Documents to keep ready:</strong> {o.documents}</p>
+     </li>)}</ul>
+    </section>}
 
     <section aria-labelledby="details-title" className="service-details">
      <h2 id="details-title" className="sr-only">Service details</h2>
      <Accordion className="service-acc" items={[
       {key:'included',open:true,q:sectionTitle(ListChecks,'What’s included'),a:<ul className="check-list">{service.included.map(item=><li key={item}><Check size={18} aria-hidden="true"/>{item}</li>)}</ul>},
-      {key:'documents',q:sectionTitle(FileText,'Documents to keep ready'),a:<><ul className="dot-list">{documentsOf(service).map(d=><li key={d}>{d}</li>)}</ul><p className="muted">Requirements change and depend on your purpose. We confirm the current checklist for your case before you gather anything.</p></>},
+      ...(options?[]:[{key:'documents',q:sectionTitle(FileText,'Documents to keep ready'),a:<><ul className="dot-list">{documentsOf(service).map(d=><li key={d}>{d}</li>)}</ul><p className="muted">Requirements change and depend on your purpose. We confirm the current checklist for your case before you gather anything.</p></>}]),
       {key:'eligibility',q:sectionTitle(ShieldAlert,certificate?'Eligibility and important notes':'Important notes'),a:<><p>{service.note}</p>{certificate&&<p>The issuing office decides eligibility. We help you check the requirements before you apply.</p>}</>},
       {key:'process',q:sectionTitle(ClipboardList,'How the process works'),a:<ol className="num-list">{steps(service).map(s=><li key={s}>{s}</li>)}</ol>},
       {key:'time',q:sectionTitle(Clock,'Processing time'),a:<p>{certificate?'The issuing office sets the processing time, so we don’t promise dates. We keep you updated as your application moves.':'It depends on stamp paper, signing and any notary or registration steps. We tell you what to expect when we confirm your requirements.'}</p>},

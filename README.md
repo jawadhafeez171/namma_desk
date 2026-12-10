@@ -25,7 +25,7 @@ With the preview running, `npm run test:e2e` checks routes, metadata, search, fi
 - The logo is `public/brand/nammadesk-logo.svg` (lettering converted to outlines, so it needs no font). Its sources are in `assets/brand/`: `logo-header.svg`, `logo-full.svg` (with tagline), `mark.svg` and `icon.svg`; `assets/brand/source/build.cjs` rebuilds them. The browser-tab and home-screen icons (`src/app/icon.png`, `apple-icon.png`) are built from `assets/brand/icon.svg` by `scripts/prepare-images.mjs`.
 - Text sizes are in `rem`, so they follow the visitor's browser text-size setting. All colours are variables in the `:root` block at the top of `globals.css`.
 - The original supplied logo (`logo.png`, its palette variant and the old icon source) is kept in `assets/brand/previous/` and is no longer served.
-- The directory includes 15 services. Rent agreements and affidavits are ₹600 plus delivery, and every certificate is ₹1,500. No invented coverage neighbourhoods, reviews, branch addresses or authorisations.
+- The directory includes 16 services. Rent agreements and affidavits are ₹600 plus delivery, and every certificate is ₹1,500. No invented coverage neighbourhoods, reviews, branch addresses or authorisations.
 
 ## Website images
 

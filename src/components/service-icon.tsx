@@ -1,4 +1,4 @@
-import { Baby, BadgeCheck, Building2, FilePenLine, HandHeart, HardHat, HeartHandshake, House, Layers, MapPinned, Network, Scale, Users, UsersRound, Wallet, type LucideIcon } from 'lucide-react';
+import { Baby, BadgeCheck, Building2, FilePenLine, Flower2, HandHeart, HardHat, HeartHandshake, House, Layers, MapPinned, Network, Scale, Users, UsersRound, Wallet, type LucideIcon } from 'lucide-react';
 import type { Service } from '@/lib/services';
 import { extraOf } from '@/lib/catalogue';
 
@@ -7,6 +7,7 @@ const icons: Record<string, LucideIcon> = {
  'income-certificate': Wallet,
  'obc-certificate': BadgeCheck,
  'birth-certificate': Baby,
+ 'death-certificate': Flower2,
  'notarised-affidavit': FilePenLine,
  'rental-agreement': House,
  'minority-certificate': HandHeart,
