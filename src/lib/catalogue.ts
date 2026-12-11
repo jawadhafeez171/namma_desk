@@ -18,7 +18,7 @@ type Extra = {
  /** Distinct requests within one service, each with its own price (when fixed) and documents. Shown on the service page. */
  options?: Option[];
 };
-export type Option = { name: string; price?: string; /** How the request is made, when it differs from the usual application. */ route?: string; documents: string };
+export type Option = { name: string; price?: string; /** How the request is made, when it differs from the usual application. */ route?: string; documents: string | string[] };
 
 const certificateDocuments = ['Your ID proof, such as Aadhaar', 'Proof of your Bengaluru address', 'The letter, notice or form that asks for this certificate, if you have one'];
 
@@ -27,8 +27,10 @@ const extras: Record<string, Extra> = {
  'obc-certificate': { tone: 'violet', purposes: ['Education', 'Employment'], enquiry: 'an OBC certificate', aliases: 'obc o.b.c other backward class classes backward caste category ಹಿಂದುಳಿದ ವರ್ಗ' },
  'birth-certificate': { tone: 'rose', purposes: ['Family', 'Education'], enquiry: 'a birth certificate', aliases: 'birth brith janana janan dob date of birth newborn baby child late registration correction ಜನನ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಮಗು', options: [
   { name: 'Copy of a registered birth certificate', price: '₹1,500 with doorstep delivery', documents: 'Existing certificate copy or birth registration number, if available.' },
-  { name: 'New birth certificate', route: 'Through a court order', documents: 'Hospital birth report or registration acknowledgement, discharge summary, and parents’ ID and address details. For a home birth, keep the birth report and any available health worker’s record.' },
-  { name: 'Name addition or correction', route: 'Through a court order', price: 'Parent’s name correction from ₹6,500', documents: 'Existing birth certificate, applicant’s ID, and proof of the correct name. For a child, this could be a hospital or school record, Aadhaar, or passport. For a parent, keep their ID showing the correct name. Substantive corrections may require a declaration from two people with firsthand knowledge.' },
+  { name: 'New birth certificate, or name addition or correction', route: 'Through a court order', price: 'From ₹6,500', documents: [
+   'For a new certificate: hospital birth report or registration acknowledgement, discharge summary, and parents’ ID and address details. For a home birth, keep the birth report and any available health worker’s record.',
+   'For a name addition or correction: existing birth certificate, applicant’s ID, and proof of the correct name. For a child, this could be a hospital or school record, Aadhaar, or passport. For a parent, keep their ID showing the correct name. Substantive corrections may require a declaration from two people with firsthand knowledge.',
+  ] },
  ] },
  'death-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a death certificate', aliases: 'death deth dead deceased demise passed away expired late registration correction marana mrutyu ಮರಣ ಸಾವು ಮೃತ ನಿಧನ', documents: ['Details of the death: date, place and the deceased person’s name', 'Any hospital record or earlier registration you have', 'ID proof of the applicant and how you are related'] },
  'notarised-affidavit': { tone: 'amber', purposes: ['Employment', 'Housing', 'Family'], enquiry: 'a standard notarised affidavit', aliases: 'affidavit afidavit affadavit affidavid afidavid notary notery notory notarized notarised sworn statement self declaration undertaking stamp paper ಅಫಿಡವಿಟ್ ನೋಟರಿ ಪ್ರಮಾಣ ಪತ್ರ', documents: ['What the affidavit is for', 'The facts or wording it needs to include', 'ID proof of the person making it'] },

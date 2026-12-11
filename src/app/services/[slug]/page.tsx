@@ -76,7 +76,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
       <h3>{o.name}</h3>
       {o.route&&<p className="option-route"><Scale size={16} aria-hidden="true"/>{o.route}</p>}
       {o.price&&<p className="option-price tabular">{o.price}</p>}
-      <p className="option-docs"><strong>Documents to keep ready:</strong> {o.documents}</p>
+      {typeof o.documents==='string'?<p className="option-docs"><strong>Documents to keep ready:</strong> {o.documents}</p>:<><p className="option-docs"><strong>Documents to keep ready:</strong></p><ul className="dot-list option-docs">{o.documents.map(d=><li key={d}>{d}</li>)}</ul></>}
      </li>)}</ul>
     </section>}
 
