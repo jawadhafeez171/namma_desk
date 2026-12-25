@@ -14,7 +14,7 @@ export function ContactBar() {
  const wa = whatsappHref(service);
  if (!wa && !callHref) return null;
  const kn = lang === 'kn';
- return <aside className="contact-bar" aria-label={service ? `Contact NammaDesk about ${service.name.toLowerCase()}` : 'Contact NammaDesk'}>
+ return <aside className="contact-bar" aria-label={service ? `Contact KagazFast about ${service.name.toLowerCase()}` : 'Contact KagazFast'}>
   {callHref && <a className="btn btn-outline" href={callHref}><Phone size={18} aria-hidden="true"/><span lang={kn ? 'kn' : undefined}>{kn ? 'ಕರೆ ಮಾಡಿ' : 'Call us'}</span></a>}
   {wa && <a className="btn btn-wa" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20}/><span lang={kn ? 'kn' : undefined}>{kn ? 'ವಾಟ್ಸಾಪ್' : 'WhatsApp'}</span></a>}
  </aside>;

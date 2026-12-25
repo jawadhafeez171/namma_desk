@@ -71,7 +71,7 @@ export const purposes: { id: Purpose; kn: string }[] = [
 
 /** The WhatsApp message, prefilled for the service the visitor is looking at. */
 export function enquiryMessage(s?: Service) {
- return `Hi NammaDesk, I need assistance with ${s ? extras[s.slug].enquiry : 'a document'}. Please share the required documents, total charges and process.`;
+ return `Hi KagazFast, I need assistance with ${s ? extras[s.slug].enquiry : 'a document'}. Please share the required documents, total charges and process.`;
 }
 
 export function related(s: Service, count = 4) {

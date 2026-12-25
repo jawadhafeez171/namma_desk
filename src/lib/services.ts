@@ -20,7 +20,7 @@ export const services: Service[] = [
  ,certificate('family-tree-attestation','Family tree attestation help','ವಂಶವೃಕ್ಷ ದೃಢೀಕರಣ','We explain the documents and steps for family tree attestation, and help you apply.','A family tree document does not by itself establish inheritance or replace a succession certificate or court order. Confirm the required document and formalities for your intended use.','family tree attestation genealogy vamshavruksha vamsha vruksha ವಂಶವೃಕ್ಷ ಕುಟುಂಬ')
  ,certificate('surviving-family-members-certificate','Surviving family members certificate help','ಮೃತರ ಕುಟುಂಬ ಸದಸ್ಯರ ಪ್ರಮಾಣಪತ್ರ','We check whether this is the document you need, and help you apply.','Confirm whether the receiving institution needs this certificate or another legal document. It should not be assumed to replace a succession certificate, a court order or every form of legal-heir proof.','surviving family members survivor legal heir ಮೃತರ ಕುಟುಂಬ ವಾರಸುದಾರ')
 ];
-/** Search titles (before ' | NammaDesk.in') and descriptions, written around the phrases people search for. */
+/** Search titles (before ' | KagazFast.com') and descriptions, written around the phrases people search for. */
 export const seo: Record<string,{title:string;description:string}> = {
  'income-certificate':{title:'Income Certificate Help in Bangalore – ₹1,500',description:'Income certificate help in Bangalore (Bengaluru): we check your documents, guide your Karnataka application and deliver to your door. ₹1,500 fee.'},
  'obc-certificate':{title:'OBC Certificate Help in Bangalore – ₹1,500',description:'OBC certificate help in Bangalore: state or central format, the document checklist and your Karnataka application, with doorstep delivery. ₹1,500 fee.'},

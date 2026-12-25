@@ -71,7 +71,7 @@ export function Directory({ home = false }: { home?: boolean }) {
      </div>
     </div>}
    {home && !narrowed && <Link prefetch={false} href="/services/" className="btn btn-outline btn-block explore">{kn ? <span lang="kn">ಎಲ್ಲಾ {services.length} ಸೇವೆಗಳನ್ನು ನೋಡಿ</span> : `Explore all ${services.length} services`}<ArrowRight size={18} aria-hidden="true"/></Link>}
-   <p className="fineprint">Prices are NammaDesk’s service fee. Government charges and delivery are separate, and you’ll know the full total before any work begins.</p>
+   <p className="fineprint">Prices are KagazFast’s service fee. Government charges and delivery are separate, and you’ll know the full total before any work begins.</p>
   </div>
  </div>;
 }

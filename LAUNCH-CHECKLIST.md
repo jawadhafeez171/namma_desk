@@ -1,4 +1,4 @@
-# NammaDesk launch review
+# KagazFast launch review
 
 ## Confirmed
 
@@ -27,7 +27,7 @@
 - https://notary.gov.in/docs/The%20Notaries%20Act%2C%201952.pdf — official Notaries Act, including functions and signature/seal requirements.
 - https://notary.gov.in/docs/The%20Notaries%20Rules1956.pdf — official rules, to be checked against current applicable amendments and the selected notary's process.
 
-No NammaDesk authorisation, notary credentials or permitted portal workflow has been independently verified. Public launch remains pending those checks.
+No KagazFast authorisation, notary credentials or permitted portal workflow has been independently verified. Public launch remains pending those checks.
 
 ## Certificate expansion — 6 December 2026
 

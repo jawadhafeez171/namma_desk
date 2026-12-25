@@ -16,5 +16,5 @@ const server=http.createServer(async(req,res)=>{
  } catch {res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(await readFile(resolve(root,'404.html')).catch(()=>'<h1>Page not found</h1>'));}
 });
 const port = Number(process.env.PORT || 3007);
-server.on('error', error => { console.error(`NammaDesk preview could not start on port ${port}: ${error.message}`); process.exitCode = 1; });
-server.listen(port,'127.0.0.1',()=>console.log(`NammaDesk preview: http://127.0.0.1:${port}`));
+server.on('error', error => { console.error(`KagazFast preview could not start on port ${port}: ${error.message}`); process.exitCode = 1; });
+server.listen(port,'127.0.0.1',()=>console.log(`KagazFast preview: http://127.0.0.1:${port}`));

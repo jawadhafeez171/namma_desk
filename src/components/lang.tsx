@@ -7,7 +7,7 @@ import { Languages } from 'lucide-react';
 // service names: client components read the choice through useLang(), and server-rendered text marked up with <T>
 // (a data-kn attribute) is swapped in place after hydration, so React never sees a mismatch.
 export type Lang = 'en' | 'kn';
-const key = 'nammadesk-lang';
+const key = 'kagazfast-lang';
 const listeners = new Set<() => void>();
 const read = (): Lang => { try { return localStorage.getItem(key) === 'kn' ? 'kn' : 'en'; } catch { return 'en'; } };
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };

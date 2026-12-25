@@ -18,7 +18,7 @@ Playwright checked the homepage, directory, income service, pricing and contact 
 
 ## Interactions and routes
 
-- All 15 public content routes returned 200, had one primary heading, NammaDesk titles and noindex metadata.
+- All 15 public content routes returned 200, had one primary heading, KagazFast titles and noindex metadata.
 - Local page links resolved to the intended catalogue of routes.
 - English and Kannada search, category filters, no-result messaging and reset passed.
 - Mobile menu, service navigation and FAQ expansion passed.
@@ -44,7 +44,7 @@ Updated the homepage to name document assistance and Bangalore directly, shorten
 
 ## Compact mobile layout and supplied logo — 6 December 2026
 
-The phone layout now uses compact cards, a shorter header and hero, and persistent 50px contact actions. Tests passed for reaching service prices, 44px minimum primary controls at 320px and 390px, mobile navigation, responsive overflow and automated accessibility. The supplied logo replaced the temporary branding, and the user then requested a navy/royal-blue/gold variant. The original file remains unchanged; the palette variant is served from `public/brand/nammadesk-logo-palette.png`. Final build including TypeScript passed. Lint passed after the layout/logo integration. Browser checks confirmed the palette image loads at 390px and 1440px. Preview remains available on port 3007.
+The phone layout now uses compact cards, a shorter header and hero, and persistent 50px contact actions. Tests passed for reaching service prices, 44px minimum primary controls at 320px and 390px, mobile navigation, responsive overflow and automated accessibility. The supplied logo replaced the temporary branding, and the user then requested a navy/royal-blue/gold variant. The original file remains unchanged; the palette variant is served from `public/brand/kagazfast-logo-palette.png`. Final build including TypeScript passed. Lint passed after the layout/logo integration. Browser checks confirmed the palette image loads at 390px and 1440px. Preview remains available on port 3007.
 
 ## Expanded certificates and generated imagery — 6 December 2026
 

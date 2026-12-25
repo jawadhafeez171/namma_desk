@@ -1,4 +1,4 @@
-# NammaDesk messaging draft
+# KagazFast messaging draft
 
 Status: the first sentence in section 1 and the changes that need no confirmation are live (7 December 2026). Everything marked **[Confirm]** is still waiting for your answers in section 6.
 
@@ -10,7 +10,7 @@ Lines marked **[Confirm]** depend on a fact only you know. Please answer the que
 
 Every headline and description on the site should follow from this sentence:
 
-> **NammaDesk prepares your rent agreements and affidavits, and helps you apply for government certificates in Bangalore. You know the full cost before we start.**
+> **KagazFast prepares your rent agreements and affidavits, and helps you apply for government certificates in Bangalore. You know the full cost before we start.**
 
 It says four things: what you do (prepare and help apply), what for (rent agreements, affidavits, certificates), where (Bangalore), and why you're safe to try (the cost is known upfront).
 

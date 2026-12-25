@@ -1,4 +1,4 @@
-# NammaDesk design and implementation brief
+# KagazFast design and implementation brief
 
 Recovered from the referenced “Website Business Idea” chat, conversation `6b11ce0d-49c4-83ec-a67e-c1a1120ec16f`, and the current user instructions. The accessible history contained the detailed UI/UX response, but no image attachments or earlier business catalogue.
 

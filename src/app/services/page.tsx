@@ -4,5 +4,5 @@ export const metadata={title:'Rent Agreement & Certificate Services in Bangalore
 export default function Services(){return <div className="container page">
  <PageHeading title="Document services in Bangalore">Search in English or Kannada, or filter by type or purpose. Tap a service to see what’s included and what it costs.</PageHeading>
  <Directory/>
- <Notice>Confirm the required certificate, eligibility, permitted assistance and full charges before proceeding. NammaDesk does not issue certificates or provide agricultural services.</Notice>
+ <Notice>Confirm the required certificate, eligibility, permitted assistance and full charges before proceeding. KagazFast does not issue certificates or provide agricultural services.</Notice>
 </div>;}

@@ -35,7 +35,7 @@ function steps(service: Service) {
 function faqs(service: Service): [string, string][] {
  const certificate = groupOf(service) === 'Certificates';
  return [
-  [`Is the ${servicePrice(service)} a government fee?`, `No. ${servicePrice(service)} is NammaDesk’s private fee for our help. ${certificate ? 'Any official fee is separate' : 'Stamp duty, notary or registration charges, where they apply, are separate'}, and so is delivery. You’ll know the full total before any work begins.`],
+  [`Is the ${servicePrice(service)} a government fee?`, `No. ${servicePrice(service)} is KagazFast’s private fee for our help. ${certificate ? 'Any official fee is separate' : 'Stamp duty, notary or registration charges, where they apply, are separate'}, and so is delivery. You’ll know the full total before any work begins.`],
   certificate
    ? ['Can you guarantee approval or a date?', 'No. The issuing office decides eligibility, verification, approval and how long it takes. We help you prepare properly and keep you informed.']
    : ['Do I need to be present for signing?', 'Often, yes. Signing, identity checks and notary steps may need you in person, and delivery can’t replace them. We tell you upfront what applies to you.'],
@@ -44,7 +44,7 @@ function faqs(service: Service): [string, string][] {
 }
 
 export default async function ServicePage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const service=services.find(s=>s.slug===slug);if(!service)notFound();
- const schema=[{'@context':'https://schema.org','@type':'Service',name:`${service.name} in Bangalore`,serviceType:service.name,description:seo[slug].description,url:`https://nammadesk.in/services/${service.slug}/`,areaServed:{'@type':'City',name:'Bangalore'},provider:{'@type':'Organization',name:'NammaDesk.in',url:'https://nammadesk.in'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://nammadesk.in/'},{'@type':'ListItem',position:2,name:'Services',item:'https://nammadesk.in/services/'},{'@type':'ListItem',position:3,name:service.name,item:`https://nammadesk.in/services/${service.slug}/`}]}];
+ const schema=[{'@context':'https://schema.org','@type':'Service',name:`${service.name} in Bangalore`,serviceType:service.name,description:seo[slug].description,url:`https://kagazfast.com/services/${service.slug}/`,areaServed:{'@type':'City',name:'Bangalore'},provider:{'@type':'Organization',name:'KagazFast.com',url:'https://kagazfast.com'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://kagazfast.com/'},{'@type':'ListItem',position:2,name:'Services',item:'https://kagazfast.com/services/'},{'@type':'ListItem',position:3,name:service.name,item:`https://kagazfast.com/services/${service.slug}/`}]}];
  const group=groupOf(service);
  const certificate=group==='Certificates';
  const options=optionsOf(service);
@@ -63,7 +63,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
 
     <section className="price-card" aria-labelledby="price-title">
      <div className="price-top">
-      <h2 id="price-title">NammaDesk service fee</h2>
+      <h2 id="price-title">KagazFast service fee</h2>
       <p className="price-amount tabular">{servicePrice(service)}</p>
      </div>
      <dl className="price-rows">{charges(service).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
@@ -99,7 +99,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
     </section>
    </div>
 
-   <aside className="service-aside" aria-label="Contact NammaDesk about this service">
+   <aside className="service-aside" aria-label="Contact KagazFast about this service">
     <div className="aside-card">
      <p className="aside-title">Need {extraOf(service).enquiry}?</p>
      <p className="aside-text">We’ll reply with the documents you need, the process and the total cost.</p>

@@ -1,6 +1,6 @@
 # Website image briefs
 
-Generated with the built-in image-generation tool on 6 December 2026. These are illustrative scenes, not photographs of NammaDesk staff or customers.
+Generated with the built-in image-generation tool on 6 December 2026. These are illustrative scenes, not photographs of KagazFast staff or customers.
 
 ## Rental paperwork
 

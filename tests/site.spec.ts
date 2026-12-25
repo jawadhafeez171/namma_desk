@@ -6,7 +6,7 @@ const routes=['/','/services/','/pricing/','/areas/','/about/','/contact/','/gui
 
 test('all public pages render with correct local links and draft indexing',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);expect(await page.title()).toContain('NammaDesk');expect(await page.locator('form,input[type="file"]').count()).toBe(0);const links=await page.locator('a[href^="/"]').evaluateAll(els=>els.map(el=>el.getAttribute('href')));for(const link of links)expect(routes,`${route}: ${link}`).toContain(link);}
+ for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);expect(await page.title()).toContain('KagazFast');expect(await page.locator('form,input[type="file"]').count()).toBe(0);const links=await page.locator('a[href^="/"]').evaluateAll(els=>els.map(el=>el.getAttribute('href')));for(const link of links)expect(routes,`${route}: ${link}`).toContain(link);}
  expect(errors).toEqual([]);
 });
 
@@ -45,11 +45,11 @@ test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})
  await expect(page.getByRole('button',{name:'Open menu'})).toBeVisible();
  await page.goto('/services/income-certificate/');
  const wa=page.locator('.contact-bar .btn-wa');await expect(wa).toBeVisible();
- expect(decodeURIComponent((await wa.getAttribute('href'))!)).toBe('https://wa.me/919886658462?text=Hi NammaDesk, I need assistance with an income certificate. Please share the required documents, total charges and process.');
+ expect(decodeURIComponent((await wa.getAttribute('href'))!)).toBe('https://wa.me/919886658462?text=Hi KagazFast, I need assistance with an income certificate. Please share the required documents, total charges and process.');
  await expect(page.locator('.contact-bar a[href^="tel:"]')).toHaveAttribute('href','tel:+919886658462');
  await expect(page.locator('.price-card')).toContainText('₹1,500');await expect(page.locator('.price-card')).toContainText('Government charges');await expect(page.locator('.price-card')).toContainText('Delivery');
  const docs=page.locator('details').filter({hasText:'Documents to keep ready'});await docs.locator('summary').click();await expect(docs).toHaveAttribute('open','');
- await page.goto('/');await page.getByText('Is NammaDesk a government office?',{exact:true}).click();await expect(page.locator('.faq details').last()).toHaveAttribute('open','');
+ await page.goto('/');await page.getByText('Is KagazFast a government office?',{exact:true}).click();await expect(page.locator('.faq details').last()).toHaveAttribute('open','');
 });
 
 test('Kannada toggle switches labels and service names, and persists',async({page})=>{
@@ -83,4 +83,4 @@ test('every service page keeps its price, contact and caveats',async({page})=>{
  await page.goto('/pricing/');await expect(page.locator('.pricing-table')).toContainText('₹1,500');await expect(page.locator('.pricing-table')).not.toContainText('₹3,000');await expect(page.locator('.pricing-table')).not.toContainText('Contact for a quote');
 });
 
-test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://nammadesk.in/services/rental-agreement/');});
+test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://kagazfast.com/services/rental-agreement/');});

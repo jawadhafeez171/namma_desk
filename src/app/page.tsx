@@ -34,7 +34,7 @@ const faqs: [string, string][] = [
  ['Do you deliver to my door?', 'Yes. We deliver finished rental agreements, affidavits and certificates to your door in Bengaluru. Delivery is charged by area, and we confirm the cost for your address before you go ahead.'],
  ['How long does it take?', 'Certificate timelines are set by the issuing office, so we can’t promise a date. We keep you updated as things move. For agreements and affidavits, we tell you what to expect once we know your requirements.'],
  ['How do you handle my personal documents?', 'We ask only for what your application needs. We never ask for passwords or OTPs, and this website doesn’t collect or store any documents.'],
- ['Is NammaDesk a government office?', 'No. We are an independent, private service, not linked to any government department, and we do not issue certificates. We prepare your papers, help you apply and deliver the result to you.'],
+ ['Is KagazFast a government office?', 'No. We are an independent, private service, not linked to any government department, and we do not issue certificates. We prepare your papers, help you apply and deliver the result to you.'],
 ];
 
 export default function Home() {return <>
@@ -46,7 +46,7 @@ export default function Home() {return <>
     <ContactButtons className="hero-contact"/>
    </div>
    <HeroImage/>
-   <ul className="trust" aria-label="Why people choose NammaDesk">
+   <ul className="trust" aria-label="Why people choose KagazFast">
     {trust.map(([Icon,en,kn])=><li key={en}><span className="trust-icon" aria-hidden="true"><Icon size={18}/></span><T en={en} kn={kn}/></li>)}
    </ul>
   </div>
@@ -67,10 +67,10 @@ export default function Home() {return <>
  </section>
 
  <section className="band" aria-labelledby="why-title"><div className="container section">
-  <h2 id="why-title" className="section-title"><T en="Why NammaDesk" kn="ನಮ್ಮಡೆಸ್ಕ್ ಏಕೆ"/></h2>
+  <h2 id="why-title" className="section-title"><T en="Why KagazFast" kn="ಕಾಗಜ್‌ಫಾಸ್ಟ್ ಏಕೆ"/></h2>
   <ul className="reasons">
    {reasons.map(([Icon,title,text])=><li key={title}><span className="reason-icon" aria-hidden="true"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div></li>)}
-   <li className="independent"><Info size={20} aria-hidden="true"/><div><h3>Independent and private</h3><p>NammaDesk is an independent private documentation assistance service. We are not affiliated with any government department and don’t issue certificates; the issuing office decides every application.</p></div></li>
+   <li className="independent"><Info size={20} aria-hidden="true"/><div><h3>Independent and private</h3><p>KagazFast is an independent private documentation assistance service. We are not affiliated with any government department and don’t issue certificates; the issuing office decides every application.</p></div></li>
   </ul>
  </div></section>
 

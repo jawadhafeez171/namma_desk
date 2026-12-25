@@ -44,9 +44,9 @@ export function Header() {
  return <header className="header">
   <div className="container header-row">
    <div className="brand-block">
-    <Link prefetch={false} href="/" className="brand" aria-label="NammaDesk home" onClick={close}>
-     <Image className="brand-icon" src="/brand/nammadesk-icon.svg" alt="" width={41} height={53} loading="eager"/>
-     <Image className="brand-wordmark" src="/brand/nammadesk-wordmark.svg" alt="" width={275} height={30} loading="eager"/>
+    <Link prefetch={false} href="/" className="brand" aria-label="KagazFast home" onClick={close}>
+     <Image className="brand-icon" src="/brand/kagazfast-icon.svg" alt="" width={55} height={53} loading="eager"/>
+     <Image className="brand-wordmark" src="/brand/kagazfast-wordmark.svg" alt="" width={282} height={46} loading="eager"/>
     </Link>
     <span className="brand-place"><MapPin size={12} strokeWidth={2.4} aria-hidden="true"/><T en="Serving Bengaluru" kn="ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸೇವೆ"/></span>
    </div>
