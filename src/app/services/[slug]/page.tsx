@@ -44,7 +44,7 @@ function faqs(service: Service): [string, string][] {
 }
 
 export default async function ServicePage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const service=services.find(s=>s.slug===slug);if(!service)notFound();
- const schema=[{'@context':'https://schema.org','@type':'Service',name:`${service.name} in Bangalore`,serviceType:service.name,description:seo[slug].description,url:`https://kagazfast.com/services/${service.slug}/`,areaServed:{'@type':'City',name:'Bangalore'},provider:{'@type':'Organization',name:'KagazFast.com',url:'https://kagazfast.com'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://kagazfast.com/'},{'@type':'ListItem',position:2,name:'Services',item:'https://kagazfast.com/services/'},{'@type':'ListItem',position:3,name:service.name,item:`https://kagazfast.com/services/${service.slug}/`}]}];
+ const schema=[{'@context':'https://schema.org','@type':'Service',name:`${service.name} in Bangalore`,serviceType:service.name,description:seo[slug].description,url:`https://www.kagazfast.com/services/${service.slug}/`,areaServed:{'@type':'City',name:'Bangalore'},provider:{'@type':'Organization',name:'KagazFast.com',url:'https://www.kagazfast.com'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://www.kagazfast.com/'},{'@type':'ListItem',position:2,name:'Services',item:'https://www.kagazfast.com/services/'},{'@type':'ListItem',position:3,name:service.name,item:`https://www.kagazfast.com/services/${service.slug}/`}]}];
  const group=groupOf(service);
  const certificate=group==='Certificates';
  const options=optionsOf(service);

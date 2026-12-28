@@ -83,4 +83,4 @@ test('every service page keeps its price, contact and caveats',async({page})=>{
  await page.goto('/pricing/');await expect(page.locator('.pricing-table')).toContainText('₹2,000');await expect(page.locator('.pricing-table')).not.toContainText('₹3,000');await expect(page.locator('.pricing-table')).not.toContainText('Contact for a quote');
 });
 
-test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://kagazfast.com/services/rental-agreement/');});
+test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://www.kagazfast.com/services/rental-agreement/');});
