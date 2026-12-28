@@ -15,14 +15,14 @@ const trust: [LucideIcon, string, string][] = [
 
 const steps: [LucideIcon, string, string, string, string][] = [
  [MessageCircle, 'Contact us', 'ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ', 'Tell us which document or service you need.', 'ನಿಮಗೆ ಯಾವ ದಾಖಲೆ ಅಥವಾ ಸೇವೆ ಬೇಕು ಎಂದು ತಿಳಿಸಿ.'],
- [ClipboardCheck, 'Confirm your requirements', 'ಅಗತ್ಯಗಳನ್ನು ಖಚಿತಪಡಿಸಿ', 'Understand the required documents, process and applicable charges.', 'ಬೇಕಾದ ದಾಖಲೆಗಳು, ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಅನ್ವಯವಾಗುವ ಶುಲ್ಕಗಳನ್ನು ತಿಳಿಯಿರಿ.'],
- [PackageCheck, 'Receive assistance', 'ಸಹಾಯ ಪಡೆಯಿರಿ', 'We assist with the documentation process and doorstep delivery, where applicable.', 'ದಾಖಲೆ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಅನ್ವಯವಾದಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸುತ್ತೇವೆ.'],
+ [ClipboardCheck, 'Confirm your requirements', 'ಅಗತ್ಯಗಳನ್ನು ಖಚಿತಪಡಿಸಿ', 'We tell you the documents, steps and charges for your case.', 'ಬೇಕಾದ ದಾಖಲೆಗಳು, ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಅನ್ವಯವಾಗುವ ಶುಲ್ಕಗಳನ್ನು ತಿಳಿಯಿರಿ.'],
+ [PackageCheck, 'Receive assistance', 'ಸಹಾಯ ಪಡೆಯಿರಿ', 'We help with the paperwork and, where it applies, deliver to your door.', 'ದಾಖಲೆ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಅನ್ವಯವಾದಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸುತ್ತೇವೆ.'],
 ];
 
 const reasons: [LucideIcon, string, string][] = [
  [ReceiptIndianRupee, 'Transparent pricing', 'Our fee is published for every service. Government charges and delivery are listed separately, before you decide.'],
- [UserRoundCheck, 'Personalised assistance', 'A real person works out which document you need and walks you through it.'],
- [Truck, 'Convenient doorstep delivery', 'Finished documents come to your door. Delivery is charged by area and confirmed first.'],
+ [UserRoundCheck, 'A person, not a portal', 'Someone works out which document you need and takes you through each step.'],
+ [Truck, 'Doorstep delivery', 'Finished documents come to your door. Delivery is charged by area, and we confirm the charge first.'],
  [MapPinned, 'Focused on Bengaluru', 'We work only in Bengaluru, so we know how its paperwork runs.'],
  [LockKeyhole, 'Careful with your documents', 'We ask only for what your application needs, and never for passwords or OTPs.'],
 ];
@@ -34,7 +34,7 @@ const faqs: [string, string][] = [
  ['Do you deliver to my door?', 'Yes. We deliver finished rental agreements, affidavits and certificates to your door in Bengaluru. Delivery is charged by area, and we confirm the cost for your address before you go ahead.'],
  ['How long does it take?', 'Certificate timelines are set by the issuing office, so we can’t promise a date. We keep you updated as things move. For agreements and affidavits, we tell you what to expect once we know your requirements.'],
  ['How do you handle my personal documents?', 'We ask only for what your application needs. We never ask for passwords or OTPs, and this website doesn’t collect or store any documents.'],
- ['Is KagazFast a government office?', 'No. We are an independent, private service, not linked to any government department, and we do not issue certificates. We prepare your papers, help you apply and deliver the result to you.'],
+ ['Is KagazFast a government office?', 'No. We are a private service with no link to any government department, and we don’t issue certificates. We prepare your papers, help you apply and deliver the result.'],
 ];
 
 export default function Home() {return <>
@@ -42,7 +42,7 @@ export default function Home() {return <>
   <div className="container hero-grid">
    <div className="hero-copy">
     <h1><T en="Your paperwork, made simple." kn="ನಿಮ್ಮ ದಾಖಲೆ ಕೆಲಸ, ಸುಲಭವಾಗಿ."/></h1>
-    <p className="hero-lead"><T en="Agreements, affidavits and certificate assistance, from the comfort of your home." kn="ಒಪ್ಪಂದಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳಿಗೆ ಸಹಾಯ, ನಿಮ್ಮ ಮನೆಯಿಂದಲೇ."/></p>
+    <p className="hero-lead"><T en="Help with agreements, affidavits and certificates, without leaving home." kn="ಒಪ್ಪಂದಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳಿಗೆ ಸಹಾಯ, ನಿಮ್ಮ ಮನೆಯಿಂದಲೇ."/></p>
     <ContactButtons className="hero-contact"/>
    </div>
    <HeroImage/>
@@ -70,7 +70,7 @@ export default function Home() {return <>
   <h2 id="why-title" className="section-title"><T en="Why KagazFast" kn="ಕಾಗಜ್‌ಫಾಸ್ಟ್ ಏಕೆ"/></h2>
   <ul className="reasons">
    {reasons.map(([Icon,title,text])=><li key={title}><span className="reason-icon" aria-hidden="true"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div></li>)}
-   <li className="independent"><Info size={20} aria-hidden="true"/><div><h3>Independent and private</h3><p>KagazFast is an independent private documentation assistance service. We are not affiliated with any government department and don’t issue certificates; the issuing office decides every application.</p></div></li>
+   <li className="independent"><Info size={20} aria-hidden="true"/><div><h3>Independent and private</h3><p>KagazFast is a private paperwork service with no link to any government department. We don’t issue certificates. The issuing office decides every application.</p></div></li>
   </ul>
  </div></section>
 

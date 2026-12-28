@@ -38,7 +38,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
     <nav aria-label="Footer"><ul className="footer-links">{footerLinks.map(([href,label])=><li key={href}><Link prefetch={false} href={href}>{label}</Link></li>)}</ul></nav>
    </div>
    <div className="footer-bottom">
-    <p>KagazFast is an independent private documentation assistance service. We are not affiliated with any government department, do not issue certificates and cannot guarantee approvals or timelines.</p>
+    <p>KagazFast is a private paperwork service with no link to any government department. We do not issue certificates and cannot guarantee approvals or timelines.</p>
     <p>© {new Date().getFullYear()} KagazFast.com</p>
    </div>
   </div></footer>
