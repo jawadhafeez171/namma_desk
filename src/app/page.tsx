@@ -28,7 +28,7 @@ const reasons: [LucideIcon, string, string][] = [
 ];
 
 const faqs: [string, string][] = [
- ['How much do your services cost?', 'Our fee is ₹600 for a standard rental agreement or a standard notarised affidavit, and ₹1,500 for help with any certificate. Delivery and any government charges are extra. You get the full total before any work begins.'],
+ ['How much do your services cost?', 'Our fee is ₹600 for a standard rental agreement or a standard notarised affidavit, and ₹2,000 for help with any certificate. Delivery and any government charges are extra. You get the full total before any work begins.'],
  ['Which documents will I need?', 'It depends on the document and what it’s for. When you contact us, we share the current checklist for your case, so you only gather what’s needed.'],
  ['Do your prices include government charges?', 'No. Our price is only for our help. Official fees, stamp duty, notary or registration charges, where they apply, are separate, and so is delivery. We tell you each one before you decide.'],
  ['Do you deliver to my door?', 'Yes. We deliver finished rental agreements, affidavits and certificates to your door in Bengaluru. Delivery is charged by area, and we confirm the cost for your address before you go ahead.'],

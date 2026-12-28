@@ -5,7 +5,7 @@
 - Approved logo supplied as `logo.png` on 6 December 2026 and incorporated into the website.
 
 - Bangalore only, no agricultural services.
-- Income certificate assistance ₹1,500; OBC certificate assistance ₹3,000.
+- Income certificate assistance ₹2,000; OBC certificate assistance ₹3,000.
 - Standard notarised affidavit and standard rental agreement ₹600 each plus delivery.
 - User supplied 919886658462 for phone / WhatsApp.
 - No accounts, forms, uploads, database, payments or dashboards.
