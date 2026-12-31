@@ -18,23 +18,30 @@ type Extra = {
  /** Distinct requests within one service, each with its own price (when fixed) and documents. Shown on the service page. */
  options?: Option[];
 };
-export type Option = { name: string; price?: string; /** How the request is made, when it differs from the usual application. */ route?: string; documents: string | string[] };
+export type Option = { name: string; price?: string; /** Charges on top of the price, or how they are settled. */ extra?: string; /** How the request is made, when it differs from the usual application. */ route?: string; documents: string | string[] };
 
+const rentalDocuments = ['Owner and tenant names and addresses', 'The property address', 'Rent, deposit, term and any special conditions', 'ID proof of the owner and the tenant'];
 const certificateDocuments = ['Your ID proof, such as Aadhaar', 'Proof of your Bengaluru address', 'The letter, notice or form that asks for this certificate, if you have one'];
 
 const extras: Record<string, Extra> = {
  'income-certificate': { tone: 'green', purposes: ['Education', 'Employment'], enquiry: 'an income certificate', aliases: 'income incom aadaya adaya aay salary earnings proof of income certifcate certficate ಆದಾಯ ಆದಾಯದ ವರಮಾನ', documents: ['Your ID proof, such as Aadhaar', 'Proof of your Bengaluru address', 'Details of your household income, such as salary slips', 'The letter or form that asks for this certificate, if you have one'] },
  'obc-certificate': { tone: 'violet', purposes: ['Education', 'Employment'], enquiry: 'an OBC certificate', aliases: 'obc o.b.c other backward class classes backward caste category ಹಿಂದುಳಿದ ವರ್ಗ' },
  'birth-certificate': { tone: 'rose', purposes: ['Family', 'Education'], enquiry: 'a birth certificate', aliases: 'birth brith janana janan dob date of birth newborn baby child late registration correction ಜನನ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಮಗು', options: [
-  { name: 'Copy of a registered birth certificate', price: '₹2,000 with doorstep delivery', documents: 'Existing certificate copy or birth registration number, if available.' },
-  { name: 'New birth certificate, or name addition or correction', route: 'Through a court order', price: 'From ₹6,500', documents: [
-   'For a new certificate: hospital birth report or registration acknowledgement, discharge summary, and parents’ ID and address details. For a home birth, keep the birth report and any available health worker’s record.',
-   'For a name addition or correction: existing birth certificate, applicant’s ID, and proof of the correct name. For a child, this could be a hospital or school record, Aadhaar, or passport. For a parent, keep their ID showing the correct name. Substantive corrections may require a declaration from two people with firsthand knowledge.',
-  ] },
+  { name: 'Existing certificate copy', price: '₹2,000 with doorstep delivery', documents: 'Existing certificate copy or birth registration number, if available.' },
+  { name: 'New registration', route: 'Through a court order', price: 'From ₹6,500', documents: 'Hospital birth report or registration acknowledgement, discharge summary, and parents’ ID and address details. For a home birth, keep the birth report and any available health worker’s record.' },
+  { name: 'Name addition', route: 'Through a court order', price: 'From ₹6,500', documents: 'Existing birth certificate, applicant’s ID, and proof of the child’s name, such as a hospital or school record, Aadhaar or passport.' },
+  { name: 'Name correction', route: 'Through a court order', price: 'From ₹6,500', documents: 'Existing birth certificate, applicant’s ID, and proof of the correct name, such as a hospital or school record, Aadhaar or passport. Substantive corrections may require a declaration from two people with firsthand knowledge.' },
+  { name: 'Parents’ name correction', route: 'Through a court order', price: 'From ₹6,500', documents: 'Existing birth certificate and the parent’s ID showing the correct name. Substantive corrections may require a declaration from two people with firsthand knowledge.' },
+  { name: 'Delayed registration', route: 'Through a court order', documents: 'Any record of the birth, such as a hospital or school record, parents’ ID and address details, and a non-availability certificate from the registrar if you have one.' },
  ] },
- 'death-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a death certificate', aliases: 'death deth dead deceased demise passed away expired late registration correction marana mrutyu ಮರಣ ಸಾವು ಮೃತ ನಿಧನ', documents: ['Details of the death: date, place and the deceased person’s name', 'Any hospital record or earlier registration you have', 'ID proof of the applicant and how you are related'] },
+ 'death-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a death certificate', aliases: 'death deth dead deceased demise passed away expired late registration correction marana mrutyu ಮರಣ ಸಾವು ಮೃತ ನಿಧನ', documents: ['Details of the death: date, place and the deceased person’s name', 'Form 4 from the doctor (medical certificate of cause of death), if you have it', 'Any hospital record or earlier registration you have', 'ID proof of the applicant and how you are related'] },
  'notarised-affidavit': { tone: 'amber', purposes: ['Employment', 'Housing', 'Family'], enquiry: 'a standard notarised affidavit', aliases: 'affidavit afidavit affadavit affidavid afidavid notary notery notory notarized notarised sworn statement self declaration undertaking stamp paper ಅಫಿಡವಿಟ್ ನೋಟರಿ ಪ್ರಮಾಣ ಪತ್ರ', documents: ['What the affidavit is for', 'The facts or wording it needs to include', 'ID proof of the person making it'] },
- 'rental-agreement': { tone: 'blue', purposes: ['Housing'], enquiry: 'a rental agreement', aliases: 'rent rental rentel agreement agrement aggrement lease leave and licence license tenancy tenant owner landlord house flat pg karar ಬಾಡಿಗೆ ಕರಾರು ಲೀಸ್ ಮನೆ', documents: ['Owner and tenant names and addresses', 'The property address', 'Rent, deposit, term and any special conditions', 'ID proof of the owner and the tenant'] },
+ 'rental-agreement': { tone: 'blue', purposes: ['Housing'], enquiry: 'a rental agreement', aliases: 'rent rental rentel agreement agrement aggrement lease leave and licence license tenancy tenant owner landlord house flat pg karar ಬಾಡಿಗೆ ಕರಾರು ಲೀಸ್ ಮನೆ', documents: rentalDocuments, options: [
+  { name: 'Rental agreement', price: '₹999', extra: 'Plus stamp duty, notary and delivery, if required', documents: rentalDocuments },
+  { name: 'Lease agreement', price: '₹1,500', extra: 'Plus stamp duty and other applicable charges', documents: rentalDocuments },
+  { name: 'Registered lease agreement', extra: 'Plus registration charges', documents: rentalDocuments },
+  { name: 'Commercial lease agreement', extra: 'Other charges confirmed for your case', documents: rentalDocuments },
+ ] },
  'minority-certificate': { tone: 'teal', purposes: ['Education', 'Employment'], enquiry: 'a minority certificate', aliases: 'minority minorty alpasankhyata religious community ಅಲ್ಪಸಂಖ್ಯಾತ' },
  'caste-certificate': { tone: 'violet', purposes: ['Education', 'Employment'], enquiry: 'a caste certificate', aliases: 'caste cast jati jaati community sc st scheduled ಜಾತಿ' },
  'domicile-certificate': { tone: 'orange', purposes: ['Education', 'Employment'], enquiry: 'a domicile certificate', aliases: 'domicile domicle domicial native nativity state resident ಡೊಮಿಸೈಲ್ ನಿವಾಸಿ' },

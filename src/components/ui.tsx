@@ -32,9 +32,9 @@ export function Notice({ children }: { children: React.ReactNode }) {
 }
 
 /** Native <details> accordions: their content is in the HTML for search engines and works without JavaScript. */
-export function Accordion({ items, className = '' }: { items: { q: React.ReactNode; a: React.ReactNode; open?: boolean; key?: string }[]; className?: string }) {
+export function Accordion({ items, className = '' }: { items: { q: React.ReactNode; a: React.ReactNode; open?: boolean; key?: string; id?: string }[]; className?: string }) {
  return <div className={`accordion ${className}`}>{items.map((item, i) =>
-  <details key={item.key ?? i} open={item.open}>
+  <details key={item.key ?? i} id={item.id} open={item.open}>
    <summary><span>{item.q}</span><ChevronDown size={20} aria-hidden="true"/></summary>
    <div className="accordion-body">{item.a}</div>
   </details>)}

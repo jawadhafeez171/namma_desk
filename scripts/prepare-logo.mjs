@@ -72,6 +72,10 @@ const word = await cut(isWord).png().toBuffer();
 report('public/brand/kagazfast-mark.webp', await sharp(mark).resize({ height: 120 }).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile('public/brand/kagazfast-mark.webp'));
 report('public/brand/kagazfast-wordmark.webp', await sharp(word).resize({ height: 96 }).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile('public/brand/kagazfast-wordmark.webp'));
 
+// Large transparent copies for the link-preview images built by scripts/prepare-og.mjs.
+report('assets/brand/kagazfast-mark-480.png', await sharp(mark).resize({ height: 480 }).png().toFile('assets/brand/kagazfast-mark-480.png'));
+report('assets/brand/kagazfast-wordmark-240.png', await sharp(word).resize({ height: 240 }).png().toFile('assets/brand/kagazfast-wordmark-240.png'));
+
 // Favicons: the mark centred on a white square, rounded for browser tabs and square for iOS, which rounds it itself.
 async function tile(size, radius) {
  const inner = Math.round(size * 0.76);

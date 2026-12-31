@@ -221,6 +221,7 @@ input{caret-color:var(--teal)}
 .footer-logo img+img{height:26px}
 .footer-brand>p{margin-top:8px;max-width:36em}
 .footer-phone{font-weight:700;color:var(--ink);font-size:1rem}
+.footer-email a,.contact-email{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .footer-contact{margin-top:12px;max-width:420px}
 .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 .footer-links a{display:flex;align-items:center;min-height:44px;color:var(--text-2)}
@@ -269,11 +270,13 @@ input{caret-color:var(--teal)}
 .info-card p{color:var(--text-2);line-height:1.65}
 .info-card p+p{margin-top:10px}
 .info-card .contact-buttons{margin-top:16px}
-.guide-links{display:grid;gap:12px;margin-bottom:8px}
-.guide-links a{display:block;padding:18px;border:1px solid var(--line);border-radius:var(--r-card);transition:border-color .15s,box-shadow .2s}
-.guide-links h2{font-size:1.0625rem;margin-bottom:4px}
-.guide-links p{color:var(--text-2);font-size:.9375rem}
-@media(hover:hover){.guide-links a:hover{border-color:var(--mint-line);box-shadow:var(--shadow-md)}}
+.guide-acc{border-top:1px solid var(--line)}
+.guide-acc summary{padding-block:16px}
+.guide-q{flex-direction:column;align-items:flex-start!important;gap:2px!important}
+.prose .guide-q h2{font-size:1.0625rem;margin:0;color:inherit}
+.guide-q small{font-weight:400;font-size:.875rem;color:var(--muted)}
+.guide-acc .accordion-body p{font-size:.9375rem}
+.guide-acc+.notice{margin-top:24px}
 .pricing-table{width:100%;margin-bottom:8px;border:1px solid var(--line);border-radius:var(--r-card);border-collapse:separate;border-spacing:0;overflow:hidden}
 .pricing-table,.pricing-table tbody,.pricing-table tr,.pricing-table td{display:block}
 .pricing-table thead{display:none}
@@ -314,11 +317,13 @@ input{caret-color:var(--teal)}
 .choice-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
 .choice-amount{font-size:2.25rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
 .choice-pre,.choice-post{font-size:.9375rem;font-weight:600;color:var(--text-2)}
+.choice-extra{margin-top:-4px;font-size:.875rem;color:var(--text-2)}
 .choice-docs{padding:14px 16px;border-radius:14px;background:var(--canvas)}
 .choice-docs-title{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
 .choice-docs .check-list{font-size:.9375rem;line-height:1.55}
 .choice-docs strong{font-weight:700}
 .choice-cta{width:100%;margin-top:auto}
+@media(min-width:1024px){.choose-grid.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .price-extra{margin-top:12px;padding-top:12px}
 .option-route{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--mint-soft);border:1px solid var(--line);font-size:.8125rem;font-weight:650;color:var(--ink)}
 .service-steps{margin-top:32px}
@@ -383,7 +388,6 @@ input{caret-color:var(--teal)}
  .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}
  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
  .info-card{padding:24px}
- .guide-links{grid-template-columns:repeat(3,minmax(0,1fr))}
  .page-head{padding-bottom:28px}
  .pricing-table{display:table}
  .pricing-table thead{display:table-header-group}

@@ -6,7 +6,7 @@ const routes=['/','/services/','/pricing/','/areas/','/about/','/contact/','/gui
 
 test('all public pages render with correct local links and draft indexing',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);expect(await page.title()).toContain('KagazFast');expect(await page.locator('form,input[type="file"]').count()).toBe(0);const links=await page.locator('a[href^="/"]').evaluateAll(els=>els.map(el=>el.getAttribute('href')));for(const link of links)expect(routes,`${route}: ${link}`).toContain(link);}
+ for(const route of routes){const response=await page.goto(route);expect(response?.status(),route).toBe(200);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);expect(await page.title()).toContain('KagazFast');await expect(page.locator('meta[property="og:image"]'),route).toHaveAttribute('content',/^https:\/\/www\.kagazfast\.com\/opengraph-image\.jpg/);expect(await page.locator('form,input[type="file"]').count()).toBe(0);const links=await page.locator('a[href^="/"]').evaluateAll(els=>els.map(el=>el.getAttribute('href')));for(const link of links)expect(routes,`${route}: ${link}`).toContain(link);}
  expect(errors).toEqual([]);
 });
 
@@ -26,7 +26,7 @@ test('search handles English, Kannada and misspellings; filters, empty state and
 
 test('homepage shows six popular services and reaches the whole catalogue',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- const rows=page.locator('.popular .svc');await expect(rows).toHaveCount(6);await expect(rows.first()).toContainText('₹600');
+ const rows=page.locator('.popular .svc');await expect(rows).toHaveCount(6);await expect(rows.first()).toContainText(/₹\d/);
  await expect(page.getByRole('link',{name:/Explore all 16 services/})).toHaveAttribute('href','/services/');
  await page.getByRole('button',{name:'Housing',exact:true}).click();await expect(rows.filter({hasText:'Rental agreement'})).toHaveCount(1);
  await page.getByRole('button',{name:'Certificates',exact:true}).click();await expect(rows).toHaveCount(14);
@@ -81,9 +81,11 @@ test('main pages meet automated WCAG AA checks',async({page})=>{
 });
 
 test('every service page keeps its price, contact and caveats',async({page})=>{
- for(const s of services){const result=await page.goto(`/services/${s.slug}/`);expect(result?.status()).toBe(200);await expect(page.locator('.price-amount, .choice-amount').first()).toHaveText(s.price===600?'₹600':'₹2,000');await expect(page.locator('.contact-bar .bar-wa')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);expect(await page.locator('h1').count()).toBe(1);await expect(page.locator('details').filter({hasText:/important notes/i})).toContainText(s.note.slice(0,40));}
- await page.goto('/services/birth-certificate/');await expect(page.locator('.choice')).toHaveCount(2);await expect(page.locator('.choice').last()).toContainText('₹6,500');expect(decodeURIComponent((await page.locator('.choice').first().locator('a').getAttribute('href'))!)).toContain('a birth certificate (copy of a registered birth certificate)');
+ for(const s of services){const result=await page.goto(`/services/${s.slug}/`);expect(result?.status()).toBe(200);await expect(page.locator('.price-amount, .choice-amount').first()).toContainText(s.price===null?'':'₹'+s.price.toLocaleString('en-IN'));await expect(page.locator('.contact-bar .bar-wa')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);expect(await page.locator('h1').count()).toBe(1);await expect(page.locator('details').filter({hasText:/important notes/i})).toContainText(s.note.slice(0,40));}
+ await page.goto('/services/birth-certificate/');await expect(page.locator('.choice')).toHaveCount(6);await expect(page.locator('.choice').nth(1)).toContainText('₹6,500');await expect(page.locator('.choice').last()).toContainText('Delayed registration');expect(decodeURIComponent((await page.locator('.choice').first().locator('a').getAttribute('href'))!)).toContain('a birth certificate (existing certificate copy)');
  await page.goto('/pricing/');await expect(page.locator('.pricing-table')).toContainText('₹2,000');await expect(page.locator('.pricing-table')).not.toContainText('₹3,000');await expect(page.locator('.pricing-table')).not.toContainText('Contact for a quote');
 });
 
 test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://www.kagazfast.com/services/rental-agreement/');});
+
+test('guide topics collapse, and a link to one opens it',async({page})=>{await page.goto('/guides/');const topics=page.locator('.guide-acc details');await expect(topics).toHaveCount(3);for(const d of await topics.all())expect(await d.evaluate(e=>(e as HTMLDetailsElement).open)).toBe(false);await page.locator('#notary summary').click();await expect(page.locator('#notary')).toHaveAttribute('open','');await page.goto('/guides/#rental');await expect(page.locator('#rental')).toHaveAttribute('open','');});

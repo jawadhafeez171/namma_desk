@@ -25,7 +25,7 @@ With the preview running, `npm run test:e2e` checks routes, metadata, search, fi
 - The logo source is `assets/brand/source/kagazfast-logo-source.png` (paper plane, lettering and tagline on white). `node scripts/prepare-logo.mjs` cuts out the plane and the lettering with transparent backgrounds as `public/brand/kagazfast-mark.webp` and `kagazfast-wordmark.webp`, which the header and footer show side by side, and builds the browser icons (`src/app/icon.png`, `apple-icon.png`, `favicon.ico`) from the plane.
 - Text sizes are in `rem`, so they follow the visitor's browser text-size setting. All colours are variables in the `:root` block at the top of `globals.css`: charcoal #171717 for text, vermilion #D92D20 for main actions and brand accents, deep teal #087F78 for links and detail, soft mint #EFF8F6 for tinted surfaces, and white.
 - Earlier logos (the NammaDesk originals and the first KagazFast SVG set with its builder) are kept in `assets/brand/previous/` and are no longer served.
-- The directory includes 16 services. Rent agreements and affidavits are ₹600 plus delivery, and every certificate is ₹2,000. No invented coverage neighbourhoods, reviews, branch addresses or authorisations.
+- The directory includes 16 services. Affidavits are ₹600 plus delivery; rental agreements start at ₹999 and lease agreements at ₹1,500. Most certificates are ₹2,000; birth certificate changes through a court order start at ₹6,500 and death certificates at ₹15,000. No invented coverage neighbourhoods, reviews, branch addresses or authorisations.
 
 ## Website images
 
