@@ -50,6 +50,6 @@ export const phone = number(process.env.NEXT_PUBLIC_PHONE || businessNumber);
 export const phoneDisplay = phone && /^\+91\d{10}$/.test(phone) ? `+91 ${phone.slice(3, 8)} ${phone.slice(8)}` : phone;
 export const whatsapp = number(process.env.NEXT_PUBLIC_WHATSAPP || businessNumber.slice(1));
 /** The link-preview image (src/app/opengraph-image.jpg), for pages that set their own Open Graph data and so would drop the inherited one. */
-export const shareImage = { url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'KagazFast: Paperwork made simple. Certificates, affidavits and rental agreements, from ₹600, with doorstep delivery in Bengaluru.' };
+export const shareImage = { url: '/opengraph-image.jpg?v=2', width: 1200, height: 630, alt: 'KagazFast: Paperwork made simple. Rental and lease agreements, notarised affidavits, and birth, death, income, caste, OBC, marriage, EWS, domicile, residence, minority, non-creamy layer, family tree and surviving family members certificates in Bengaluru, from ₹600 with doorstep delivery.' };
 /** The business email, shown on the contact page and in the footer. */
 export const email = 'kagazfast@gmail.com';

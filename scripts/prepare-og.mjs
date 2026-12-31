@@ -47,16 +47,22 @@ const designs = {
   const url = pill(semi, 'www.kagazfast.com', 64, 520, 26, C.teal, C.white, 24, 56).svg;
   return sharp(photo).composite([{ input: svgLayer(fade + h1 + sub + url) }, { input: mark, left: 64, top: 64 }, { input: word, left: 64 + mw + 12, top: 64 + 7 }]);
  },
- // B: brand card on mint, with the services as pills and the folder illustration.
+ // B: brand card on mint, with the services as wrapped pills and the folder illustration.
  async b() {
-  const { mark, word, mw } = await logo(58);
-  const folder = await sharp('public/images/folder.webp').resize({ width: 330 }).toBuffer();
-  const h1 = text(bold, [['Paperwork', C.ink]], 64, 268, 96, -3.5).svg + text(bold, [['made ', C.ink], ['simple.', C.red]], 64, 370, 96, -3.5).svg;
-  let x = 64, pills = '';
-  for (const label of ['Certificates', 'Affidavits', 'Rental agreements']) { const p = pill(semi, label, x, 418, 26, C.white, C.teal); pills += p.svg; x += p.width + 12; }
-  const foot = text(semi, [['From ₹600', C.ink], ['  ·  Doorstep delivery in Bengaluru  ·  ', C.text2], ['kagazfast.com', C.teal]], 64, 552, 26).svg;
-  const card = `<rect width="${W}" height="${H}" fill="${C.mint}"/><circle cx="1010" cy="300" r="230" fill="#ffffff" opacity=".7"/>`;
-  return sharp({ create: { width: W, height: H, channels: 3, background: C.mint } }).composite([{ input: svgLayer(card + h1 + pills + foot) }, { input: folder, left: 845, top: 150 }, { input: mark, left: 64, top: 64 }, { input: word, left: 64 + mw + 12, top: 64 + 7 }]);
+  const { mark, word, mw } = await logo(52);
+  const folder = await sharp('public/images/folder.webp').resize({ width: 300 }).toBuffer();
+  const h1 = text(bold, [['Paperwork ', C.ink], ['made simple.', C.red]], 64, 212, 64, -2.5).svg;
+  const services = ['Rental & lease agreements', 'Notarised affidavits', 'Birth certificates', 'Death certificates', 'Income certificates', 'Caste & OBC certificates', 'Marriage certificates', 'EWS certificates', 'Domicile certificates', 'Residence certificates', 'Minority certificates', 'Non-creamy layer', 'Family tree', 'Surviving family members', '+ more'];
+  let x = 64, y = 244, pills = '';
+  for (const label of services) {
+   const more = label.startsWith('+');
+   const w = measure(semi, label, 20) + 30;
+   if (x + w > 840) { x = 64; y += 50; }
+   const p = pill(semi, label, x, y, 20, more ? C.teal : C.white, more ? C.white : C.teal, 15, 40); pills += p.svg; x += p.width + 9;
+  }
+  const foot = text(semi, [['From ₹600', C.ink], ['  ·  Doorstep delivery in Bengaluru  ·  ', C.text2], ['kagazfast.com', C.teal]], 64, 566, 26).svg;
+  const card = `<rect width="${W}" height="${H}" fill="${C.mint}"/><circle cx="1015" cy="300" r="205" fill="#ffffff" opacity=".7"/>`;
+  return sharp({ create: { width: W, height: H, channels: 3, background: C.mint } }).composite([{ input: svgLayer(card + h1 + pills + foot) }, { input: folder, left: 865, top: 165 }, { input: mark, left: 64, top: 64 }, { input: word, left: 64 + mw + 12, top: 64 + 6 }]);
  },
  // C: bold charcoal, with a large paper plane flying out of the frame.
  async c() {

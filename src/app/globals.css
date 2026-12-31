@@ -260,6 +260,7 @@ input{caret-color:var(--teal)}
 .notice>svg{flex-shrink:0;color:var(--red);margin-top:2px}
 .notice strong{color:var(--ink-deep)}
 .prose{max-width:680px}
+.policy-updated{font-size:.875rem;color:var(--muted)}
 .prose h2{font-size:1.25rem;margin:28px 0 8px}
 .prose p,.prose li{color:var(--text-2);line-height:1.7}
 .prose p+p{margin-top:12px}
