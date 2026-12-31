@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ChevronDown, ChevronRight, Info } from 'lucide-react';
+import { ChevronDown, ChevronRight, Info, MapPin } from 'lucide-react';
+import { T } from './t';
 
 export type Crumb = { href?: string; label: string };
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
@@ -8,11 +9,21 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
  </ol></nav>;
 }
 
-export function PageHeading({ title, crumbs, children }: { title: string; crumbs?: Crumb[]; children?: React.ReactNode }) {
- return <div className="page-head">
-  <Breadcrumbs items={[{ href: '/', label: 'Home' }, ...(crumbs ?? []), { label: title }]}/>
-  <h1>{title}</h1>
-  {children && <p className="lead">{children}</p>}
+/** The teal "Bengaluru" location line used above page titles. */
+export function Place() {
+ return <p className="place"><MapPin size={18} aria-hidden="true"/><T en="Bengaluru" kn="ಬೆಂಗಳೂರು"/></p>;
+}
+
+/** A page's mint header panel: breadcrumbs, the title with a vermilion full stop, an optional intro and illustration. */
+export function PageHeading({ title, crumbs, children, art, place = false }: { title: string; crumbs?: Crumb[]; children?: React.ReactNode; art?: React.ReactNode; place?: boolean }) {
+ return <div className={`page-head${art ? ' has-art' : ''}`}>
+  <div className="page-head-copy">
+   <Breadcrumbs items={[{ href: '/', label: 'Home' }, ...(crumbs ?? []), { label: title }]}/>
+   <h1>{title}<span className="dot" aria-hidden="true">.</span></h1>
+   {place && <Place/>}
+   {children && <p className="lead">{children}</p>}
+  </div>
+  {art}
  </div>;
 }
 

@@ -70,8 +70,10 @@ export const purposes: { id: Purpose; kn: string }[] = [
 ];
 
 /** The WhatsApp message, prefilled for the service the visitor is looking at. */
-export function enquiryMessage(s?: Service) {
- return `Hi KagazFast, I need assistance with ${s ? extras[s.slug].enquiry : 'a document'}. Please share the required documents, total charges and process.`;
+/** `option` names one of a service's options, so the message says which one. */
+export function enquiryMessage(s?: Service, option?: string) {
+ const what = s ? extras[s.slug].enquiry + (option ? ` (${option.charAt(0).toLowerCase()}${option.slice(1)})` : '') : 'a document';
+ return `Hi KagazFast, I need assistance with ${what}. Please share the required documents, total charges and process.`;
 }
 
 export function related(s: Service, count = 4) {

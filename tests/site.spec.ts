@@ -11,7 +11,7 @@ test('all public pages render with correct local links and draft indexing',async
 });
 
 test('search handles English, Kannada and misspellings; filters, empty state and reset',async({page})=>{
- await page.goto('/services/');const search=page.getByRole('searchbox');const cards=page.locator('.cards .card');
+ await page.goto('/services/');const search=page.getByRole('searchbox');const cards=page.locator('.svc-list .svc');
  await expect(cards).toHaveCount(16);
  await search.fill('Income certificate help');await expect(cards.first()).toContainText('Income certificate');await expect(cards.first()).toContainText('₹2,000');
  await search.fill('ಬಾಡಿಗೆ');await expect(cards).toHaveCount(1);await expect(cards).toContainText('Rental agreement');
@@ -26,17 +26,18 @@ test('search handles English, Kannada and misspellings; filters, empty state and
 
 test('homepage shows six popular services and reaches the whole catalogue',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- await expect(page.locator('.cards .card')).toHaveCount(6);
+ const rows=page.locator('.popular .svc');await expect(rows).toHaveCount(6);await expect(rows.first()).toContainText('₹600');
  await expect(page.getByRole('link',{name:/Explore all 16 services/})).toHaveAttribute('href','/services/');
- await page.getByRole('searchbox').fill('minority');await expect(page.locator('.cards .card')).toHaveCount(1);await expect(page.locator('.cards .card')).toContainText('₹2,000');
- await page.getByRole('searchbox').fill('civil');await expect(page.locator('.cards .card')).toHaveCount(1);
+ await page.getByRole('button',{name:'Housing',exact:true}).click();await expect(rows.filter({hasText:'Rental agreement'})).toHaveCount(1);
+ await page.getByRole('button',{name:'Certificates',exact:true}).click();await expect(rows).toHaveCount(14);
+ await page.getByRole('button',{name:'Popular',exact:true}).click();await expect(rows).toHaveCount(6);
 });
 
-test('search and the first service cards are in the first phone viewport',async({page})=>{
+test('the headline and the first popular service are in the first phone viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
- await expect(page.getByRole('searchbox')).toBeInViewport();
- const bar=await page.locator('.contact-bar').boundingBox();const card=await page.locator('.cards .card').first().boundingBox();
- expect(card!.y+card!.height).toBeLessThanOrEqual(bar!.y);
+ await expect(page.locator('h1')).toBeInViewport();
+ const bar=await page.locator('.contact-bar').boundingBox();const row=await page.locator('.popular .svc').first().boundingBox();
+ expect(row!.y+row!.height).toBeLessThanOrEqual(bar!.y);
 });
 
 test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})=>{
@@ -44,7 +45,7 @@ test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})
  await page.getByRole('button',{name:'Open menu'}).click();await page.locator('#menu-sheet').getByRole('link',{name:'Pricing'}).click();await expect(page).toHaveURL(/\/pricing\//);
  await expect(page.getByRole('button',{name:'Open menu'})).toBeVisible();
  await page.goto('/services/income-certificate/');
- const wa=page.locator('.contact-bar .btn-wa');await expect(wa).toBeVisible();
+ const wa=page.locator('.contact-bar .bar-wa');await expect(wa).toBeVisible();
  expect(decodeURIComponent((await wa.getAttribute('href'))!)).toBe('https://wa.me/919886658462?text=Hi KagazFast, I need assistance with an income certificate. Please share the required documents, total charges and process.');
  await expect(page.locator('.contact-bar a[href^="tel:"]')).toHaveAttribute('href','tel:+919886658462');
  await expect(page.locator('.price-card')).toContainText('₹2,000');await expect(page.locator('.price-card')).toContainText('Government charges');await expect(page.locator('.price-card')).toContainText('Delivery');
@@ -55,16 +56,17 @@ test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})
 test('Kannada toggle switches labels and service names, and persists',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
  await page.getByRole('button',{name:'ಕನ್ನಡ'}).click();
- await expect(page.locator('h1')).toHaveText('ನಿಮ್ಮ ದಾಖಲೆ ಕೆಲಸ, ಸುಲಭವಾಗಿ.');await expect(page.locator('.cards .card').first()).toContainText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ');
- await page.goto('/services/');await expect(page.locator('.brand-place')).toContainText('ಬೆಂಗಳೂರಿನಲ್ಲಿ');
- await page.getByRole('button',{name:'English'}).click();await expect(page.locator('.brand-place')).toContainText('Serving Bengaluru');
+ await expect(page.locator('h1')).toHaveText('ದಾಖಲೆ ಕೆಲಸ ಸುಲಭ.');await expect(page.locator('.popular .svc').first()).toContainText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ');
+ await page.goto('/services/');await expect(page.locator('.page-head .place')).toHaveText('ಬೆಂಗಳೂರು');await expect(page.locator('.svc-group h2').first()).toHaveText('ಪ್ರಮಾಣಪತ್ರಗಳು');
+ await page.getByRole('button',{name:'English'}).click();await expect(page.locator('.page-head .place')).toHaveText('Bengaluru');
 });
 
 test('touch targets are at least 44px on phones',async({page})=>{
  for(const width of [320,390]){
-  await page.setViewportSize({width,height:844});await page.goto('/');
-  for(const target of ['.menu-toggle','.lang-toggle','.chip','.contact-bar .btn','.search-go','.card']){
-   for(const box of await page.locator(target).evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})))){expect(box.width,target).toBeGreaterThanOrEqual(44);expect(box.height,target).toBeGreaterThanOrEqual(44);}
+  await page.setViewportSize({width,height:844});
+  for(const [route,targets] of [['/',['.menu-toggle','.lang-toggle','.contact-bar a','.svc','.brand','.chip']],['/services/',['.chip','.search-go','.svc']]] as const){
+   await page.goto(route);
+   for(const target of targets)for(const box of await page.locator(target).evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})))){expect(box.width,target).toBeGreaterThanOrEqual(44);expect(box.height,target).toBeGreaterThanOrEqual(44);}
   }
  }
 });
@@ -79,7 +81,8 @@ test('main pages meet automated WCAG AA checks',async({page})=>{
 });
 
 test('every service page keeps its price, contact and caveats',async({page})=>{
- for(const s of services){const result=await page.goto(`/services/${s.slug}/`);expect(result?.status()).toBe(200);await expect(page.locator('.price-amount')).toHaveText(s.price===600?'₹600':'₹2,000');await expect(page.locator('.contact-bar .btn-wa')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);expect(await page.locator('h1').count()).toBe(1);await expect(page.locator('details').filter({hasText:/important notes/i})).toContainText(s.note.slice(0,40));}
+ for(const s of services){const result=await page.goto(`/services/${s.slug}/`);expect(result?.status()).toBe(200);await expect(page.locator('.price-amount, .choice-amount').first()).toHaveText(s.price===600?'₹600':'₹2,000');await expect(page.locator('.contact-bar .bar-wa')).toHaveAttribute('href',/^https:\/\/wa.me\/919886658462\?text=/);expect(await page.locator('h1').count()).toBe(1);await expect(page.locator('details').filter({hasText:/important notes/i})).toContainText(s.note.slice(0,40));}
+ await page.goto('/services/birth-certificate/');await expect(page.locator('.choice')).toHaveCount(2);await expect(page.locator('.choice').last()).toContainText('₹6,500');expect(decodeURIComponent((await page.locator('.choice').first().locator('a').getAttribute('href'))!)).toContain('a birth certificate (copy of a registered birth certificate)');
  await page.goto('/pricing/');await expect(page.locator('.pricing-table')).toContainText('₹2,000');await expect(page.locator('.pricing-table')).not.toContainText('₹3,000');await expect(page.locator('.pricing-table')).not.toContainText('Contact for a quote');
 });
 

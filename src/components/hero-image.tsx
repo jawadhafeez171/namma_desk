@@ -1,15 +1,15 @@
 import Image from 'next/image';
 
-// AVIF with WebP fallback. The phone layout shows it as a short banner, the desktop one as the hero's right column.
-const set = (widths: number[], ext: string) => widths.map(w => `/images/rental-documents-${w}.${ext} ${w}w`).join(', ');
-const sizes = '(min-width: 1024px) 560px, (min-width: 768px) 45vw, calc(100vw - 32px)';
+// WebP at a few widths. Phones and tablets show the close framing of the doorstep handover under or beside the hero text;
+// desktop swaps in the wide framing as the hero background, its plain wall carrying the headline.
+const set = (name: string, widths: number[]) => widths.map(w => `/images/${name}-${w}.webp ${w}w`).join(', ');
 
 export function HeroImage() {
  return <figure className="hero-media">
   <picture>
-   <source type="image/avif" srcSet={set([480, 720, 1080], 'avif')} sizes={sizes}/>
-   <source type="image/webp" srcSet={set([480, 720, 1080], 'webp')} sizes={sizes}/>
-   <Image src="/images/rental-documents-720.webp" alt="Someone reviewing rental paperwork at home, beside house keys and a navy document folder" width={1080} height={608} loading="eager" fetchPriority="high" decoding="async"/>
+   <source media="(min-width: 1024px)" type="image/webp" srcSet={set('doorstep-wide', [1280, 1817])} sizes="100vw"/>
+   <source type="image/webp" srcSet={set('doorstep', [480, 768, 1080])} sizes="(min-width: 768px) 45vw, 100vw"/>
+   <Image src="/images/doorstep-768.webp" alt="A KagazFast courier handing a document envelope to a smiling customer at her front door" width={1080} height={608} loading="eager" fetchPriority="high" decoding="async"/>
   </picture>
  </figure>;
 }

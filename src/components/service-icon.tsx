@@ -1,8 +1,7 @@
 import { Baby, BadgeCheck, Building2, FilePenLine, Flower2, HandHeart, HardHat, HeartHandshake, House, Layers, MapPinned, Network, Scale, Users, UsersRound, Wallet, type LucideIcon } from 'lucide-react';
 import type { Service } from '@/lib/services';
-import { extraOf } from '@/lib/catalogue';
 
-// One distinct icon per service, on its pastel tone, so services can be told apart at a glance.
+// One distinct icon per service, drawn in teal, so services can be told apart at a glance.
 const icons: Record<string, LucideIcon> = {
  'income-certificate': Wallet,
  'obc-certificate': BadgeCheck,
@@ -22,7 +21,7 @@ const icons: Record<string, LucideIcon> = {
  'surviving-family-members-certificate': UsersRound,
 };
 
-export function ServiceIcon({ service, size = 'md' }: { service: Service; size?: 'md' | 'lg' }) {
+export function ServiceIcon({ service }: { service: Service }) {
  const Icon = icons[service.slug] ?? BadgeCheck;
- return <span className={`tile tone-${extraOf(service).tone}${size === 'lg' ? ' tile-lg' : ''}`} aria-hidden="true"><Icon strokeWidth={1.8}/></span>;
+ return <span className="svc-icon" aria-hidden="true"><Icon strokeWidth={1.9}/></span>;
 }

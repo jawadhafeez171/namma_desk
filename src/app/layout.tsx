@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -10,8 +10,8 @@ import { T } from '@/components/t';
 import { launchReady, phoneDisplay } from '@/lib/services';
 import './globals.css';
 // Fonts are downloaded at build time and served from this site, so visitors never connect to Google.
-const body=Inter({subsets:['latin'],variable:'--font-body',display:'swap'});
-const display=Plus_Jakarta_Sans({subsets:['latin'],variable:'--font-display',display:'swap',weight:['600','700','800']});
+// Plus Jakarta Sans for everything Latin, as a variable font so any weight from 200 to 800 is available.
+const jakarta=Plus_Jakarta_Sans({subsets:['latin'],variable:'--font-jakarta',display:'swap'});
 // Noto Sans Kannada is self-hosted with only its Kannada range (which also holds ₹). Because it covers nothing
 // else, it can sit first in the font stacks: Kannada text and the rupee sign come from it, and every Latin
 // letter falls through to Inter or Jakarta. Without this, ₹ pulled in Inter's and Jakarta's extended-Latin
@@ -23,14 +23,14 @@ export const viewport: Viewport={themeColor:'#ffffff',viewportFit:'cover'};
 const footerLinks=[['/services/','All services'],['/pricing/','Pricing'],['/areas/','Areas we serve'],['/guides/','Guides'],['/about/','About us'],['/contact/','Contact'],['/service-policy/','Service policy'],['/privacy/','Privacy'],['/terms/','Terms'],['/disclaimer/','Disclaimer']];
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
- return <html lang="en" className={`${body.variable} ${display.variable} ${kannada.variable}`}><body>
+ return <html lang="en" className={`${jakarta.variable} ${kannada.variable}`}><body>
   <a href="#main" className="skip-link">Skip to content</a>
   <Header/>
   <main id="main">{children}</main>
   <footer className="footer"><div className="container">
    <div className="footer-top">
     <div className="footer-brand">
-     <Link prefetch={false} href="/" className="footer-logo" aria-label="KagazFast home"><Image src="/brand/kagazfast-logo.svg" alt="" width={357} height={56}/></Link>
+     <Link prefetch={false} href="/" className="footer-logo" aria-label="KagazFast home"><Image src="/brand/kagazfast-mark.webp" alt="" width={151} height={120}/><Image src="/brand/kagazfast-wordmark.webp" alt="" width={480} height={96}/></Link>
      <p><T en="Paperwork help for Bengaluru: rental agreements, affidavits and certificate applications, delivered to your door." kn="ಬೆಂಗಳೂರಿಗೆ ದಾಖಲೆ ಸಹಾಯ: ಬಾಡಿಗೆ ಒಪ್ಪಂದಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ಅರ್ಜಿಗಳು, ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ."/></p>
      {phoneDisplay&&<p className="footer-phone tabular">{phoneDisplay}</p>}
      <ContactButtons className="footer-contact"/>

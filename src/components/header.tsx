@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ChevronRight, MapPin, Menu, Phone, X } from 'lucide-react';
+import { ChevronRight, Menu, Phone, X } from 'lucide-react';
 import { callHref, ContactButtons, whatsappHref, WhatsAppIcon } from './contact';
 import { LangToggle } from './lang';
 import { T } from './t';
@@ -45,17 +45,16 @@ export function Header() {
   <div className="container header-row">
    <div className="brand-block">
     <Link prefetch={false} href="/" className="brand" aria-label="KagazFast home" onClick={close}>
-     <Image className="brand-icon" src="/brand/kagazfast-icon.svg" alt="" width={55} height={53} loading="eager"/>
-     <Image className="brand-wordmark" src="/brand/kagazfast-wordmark.svg" alt="" width={282} height={46} loading="eager"/>
+     <Image className="brand-icon" src="/brand/kagazfast-mark.webp" alt="" width={151} height={120} loading="eager"/>
+     <Image className="brand-wordmark" src="/brand/kagazfast-wordmark.webp" alt="" width={480} height={96} loading="eager"/>
     </Link>
-    <span className="brand-place"><MapPin size={12} strokeWidth={2.4} aria-hidden="true"/><T en="Serving Bengaluru" kn="ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸೇವೆ"/></span>
    </div>
    <nav className="desktop-nav" aria-label="Main">
     {navLinks.slice(0, 5).map(link => <Link prefetch={false} key={link.href} href={link.href} aria-current={current(link.href)}><T en={link.en} kn={link.kn}/></Link>)}
    </nav>
    <div className="header-actions">
     <LangToggle/>
-    {callHref && <a className="btn btn-outline btn-sm desktop-only" href={callHref}><Phone size={16} aria-hidden="true"/><T en="Call us" kn="ಕರೆ ಮಾಡಿ"/></a>}
+    {callHref && <a className="btn btn-primary btn-sm desktop-only" href={callHref}><Phone size={16} aria-hidden="true"/><T en="Call now" kn="ಈಗ ಕರೆ ಮಾಡಿ"/></a>}
     {wa && <a className="btn btn-wa btn-sm desktop-only" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18}/>WhatsApp</a>}
     <button ref={toggleRef} type="button" className="menu-toggle" aria-expanded={open} aria-controls="menu-sheet" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
    </div>

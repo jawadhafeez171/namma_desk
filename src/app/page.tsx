@@ -1,22 +1,17 @@
 import Link from 'next/link';
-import { ArrowRight, ClipboardCheck, Info, LockKeyhole, MapPinned, MessageCircle, PackageCheck, ReceiptIndianRupee, Truck, UserRoundCheck, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Info, LockKeyhole, MapPinned, ReceiptIndianRupee, Truck, UserRoundCheck, type LucideIcon } from 'lucide-react';
 import { ContactButtons } from '@/components/contact';
-import { Directory } from '@/components/directory';
+import { PopularServices } from '@/components/popular-services';
 import { HeroImage } from '@/components/hero-image';
-import { Accordion } from '@/components/ui';
+import { Accordion, Place } from '@/components/ui';
+import { services } from '@/lib/services';
 import { T } from '@/components/t';
 export const metadata={alternates:{canonical:'/'},openGraph:{url:'/'}};
 
-const trust: [LucideIcon, string, string][] = [
- [Truck, 'Doorstep delivery', 'ಮನೆ ಬಾಗಿಲಿಗೆ ವಿತರಣೆ'],
- [ReceiptIndianRupee, 'Transparent pricing', 'ಸ್ಪಷ್ಟ ದರಗಳು'],
- [UserRoundCheck, 'Personal assistance', 'ವೈಯಕ್ತಿಕ ಸಹಾಯ'],
-];
-
-const steps: [LucideIcon, string, string, string, string][] = [
- [MessageCircle, 'Contact us', 'ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ', 'Tell us which document or service you need.', 'ನಿಮಗೆ ಯಾವ ದಾಖಲೆ ಅಥವಾ ಸೇವೆ ಬೇಕು ಎಂದು ತಿಳಿಸಿ.'],
- [ClipboardCheck, 'Confirm your requirements', 'ಅಗತ್ಯಗಳನ್ನು ಖಚಿತಪಡಿಸಿ', 'We tell you the documents, steps and charges for your case.', 'ಬೇಕಾದ ದಾಖಲೆಗಳು, ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಅನ್ವಯವಾಗುವ ಶುಲ್ಕಗಳನ್ನು ತಿಳಿಯಿರಿ.'],
- [PackageCheck, 'Receive assistance', 'ಸಹಾಯ ಪಡೆಯಿರಿ', 'We help with the paperwork and, where it applies, deliver to your door.', 'ದಾಖಲೆ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಅನ್ವಯವಾದಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸುತ್ತೇವೆ.'],
+const steps: [string, string, string, string][] = [
+ ['Call or WhatsApp us', 'ಕರೆ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಮಾಡಿ', 'Tell us which document or service you need.', 'ನಿಮಗೆ ಯಾವ ದಾಖಲೆ ಅಥವಾ ಸೇವೆ ಬೇಕು ಎಂದು ತಿಳಿಸಿ.'],
+ ['Confirm your requirements', 'ಅಗತ್ಯಗಳನ್ನು ಖಚಿತಪಡಿಸಿ', 'We tell you the documents, steps and charges for your case.', 'ಬೇಕಾದ ದಾಖಲೆಗಳು, ಪ್ರಕ್ರಿಯೆ ಮತ್ತು ಅನ್ವಯವಾಗುವ ಶುಲ್ಕಗಳನ್ನು ತಿಳಿಯಿರಿ.'],
+ ['Get help, delivered', 'ಸಹಾಯ ಪಡೆಯಿರಿ', 'We help with the paperwork and, where it applies, deliver to your door.', 'ದಾಖಲೆ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಅನ್ವಯವಾದಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸುತ್ತೇವೆ.'],
 ];
 
 const reasons: [LucideIcon, string, string][] = [
@@ -41,27 +36,28 @@ export default function Home() {return <>
  <section className="hero">
   <div className="container hero-grid">
    <div className="hero-copy">
-    <h1><T en="Your paperwork, made simple." kn="ನಿಮ್ಮ ದಾಖಲೆ ಕೆಲಸ, ಸುಲಭವಾಗಿ."/></h1>
-    <p className="hero-lead"><T en="Help with agreements, affidavits and certificates, without leaving home." kn="ಒಪ್ಪಂದಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳಿಗೆ ಸಹಾಯ, ನಿಮ್ಮ ಮನೆಯಿಂದಲೇ."/></p>
+    <Place/>
+    <h1><T en="Paperwork made" kn="ದಾಖಲೆ ಕೆಲಸ"/> <span className="accent"><T en="simple." kn="ಸುಲಭ."/></span></h1>
+    <p className="hero-lead"><T en="Get help with certificates, affidavits and rental agreements in Bengaluru." kn="ಬೆಂಗಳೂರಿನಲ್ಲಿ ಪ್ರಮಾಣಪತ್ರಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಬಾಡಿಗೆ ಒಪ್ಪಂದಗಳಿಗೆ ಸಹಾಯ ಪಡೆಯಿರಿ."/></p>
     <ContactButtons className="hero-contact"/>
    </div>
    <HeroImage/>
-   <ul className="trust" aria-label="Why people choose KagazFast">
-    {trust.map(([Icon,en,kn])=><li key={en}><span className="trust-icon" aria-hidden="true"><Icon size={18}/></span><T en={en} kn={kn}/></li>)}
-   </ul>
   </div>
  </section>
 
- <section id="services" className="container discover" aria-label="Find a service">
-  <Directory home/>
+ <section id="services" className="section container popular" aria-labelledby="popular-title">
+  <h2 id="popular-title" className="section-title"><T en="Popular services" kn="ಜನಪ್ರಿಯ ಸೇವೆಗಳು"/></h2>
+  <PopularServices/>
+  <Link prefetch={false} href="/services/" className="btn btn-outline btn-block explore"><T en={`Explore all ${services.length} services`} kn={`ಎಲ್ಲಾ ${services.length} ಸೇವೆಗಳನ್ನು ನೋಡಿ`}/><ArrowRight size={18} aria-hidden="true"/></Link>
+  <p className="fineprint">Prices are KagazFast’s service fee. Government charges and delivery are separate, and you’ll know the full total before any work begins.</p>
  </section>
 
  <section className="section container" aria-labelledby="how-title">
   <h2 id="how-title" className="section-title"><T en="How it works" kn="ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"/></h2>
-  <ol className="steps">
-   {steps.map(([Icon,en,kn,den,dkn],i)=><li key={en}>
-    <span className="step-icon" aria-hidden="true"><Icon size={20}/></span>
-    <div><p className="step-no" aria-hidden="true">0{i+1}</p><h3><T en={en} kn={kn}/></h3><p><T en={den} kn={dkn}/></p></div>
+  <ol className="num-steps">
+   {steps.map(([en,kn,den,dkn],i)=><li key={en}>
+    <span className="num" aria-hidden="true">{i+1}</span>
+    <div><h3><T en={en} kn={kn}/></h3><p><T en={den} kn={dkn}/></p></div>
    </li>)}
   </ol>
  </section>

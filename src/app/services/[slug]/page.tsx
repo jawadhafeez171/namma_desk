@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Check, ClipboardList, Clock, FileText, ListChecks, Scale, ShieldAlert, Truck } from 'lucide-react';
+import Image from 'next/image';
+import { Check, Clock, FileText, Info, ListChecks, Scale, ShieldAlert, Truck } from 'lucide-react';
 import { services, servicePrice, seo, type Service } from '@/lib/services';
-import { documentsOf, extraOf, groupOf, optionsOf, related } from '@/lib/catalogue';
-import { ContactButtons } from '@/components/contact';
-import { ServiceIcon } from '@/components/service-icon';
-import { ServiceCard } from '@/components/service-card';
-import { Accordion, Breadcrumbs } from '@/components/ui';
+import { documentsOf, extraOf, groupOf, optionsOf, related, shortName } from '@/lib/catalogue';
+import { ContactButtons, whatsappHref, WhatsAppIcon } from '@/components/contact';
+import { ServiceList } from '@/components/service-row';
+import { Accordion, Breadcrumbs, Place } from '@/components/ui';
 export function generateStaticParams(){return services.map(s=>({slug:s.slug}));}
 export const dynamicParams=false;
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const s=services.find(s=>s.slug===slug);return s?{title:seo[slug].title,description:seo[slug].description,alternates:{canonical:`/services/${slug}/`},openGraph:{title:seo[slug].title,description:seo[slug].description,url:`/services/${slug}/`}}:{};}
@@ -22,13 +22,23 @@ function charges(service: Service): [string, string][] {
  ];
 }
 
-function steps(service: Service) {
+/** Splits an option's price text around the amount: "From ₹6,500" gives ["From", "₹6,500", ""]. */
+function splitPrice(price?: string): [string, string, string] {
+ const m = price?.match(/^(.*?)(₹[\d,]+)(.*)$/);
+ return m ? [m[1].trim(), m[2], m[3].trim()] : ['', '', ''];
+}
+
+/** The three steps, as a title and a line of detail each. */
+function steps(service: Service): [string, string][] {
  const certificate = groupOf(service) === 'Certificates';
- return [
-  'Call or WhatsApp us and tell us what the document is for.',
-  'We confirm the checklist, the steps and every charge. You decide whether to go ahead.',
-  certificate ? 'We check your documents and guide your application, as far as the official rules allow.' : 'We prepare the document and arrange the formalities it needs.',
-  certificate ? 'Once it’s issued, we deliver the printed certificate to your door.' : 'We deliver the finished document to your door.',
+ return certificate ? [
+  ['Call or WhatsApp us', 'Tell us what the certificate is for. We confirm the checklist, the steps and every charge, and you decide whether to go ahead.'],
+  ['Review your documents with us', 'We check your documents against the checklist before anything is submitted.'],
+  ['Get help with your application', 'We guide your application as far as the official rules allow, and deliver the printed certificate once it’s issued.'],
+ ] : [
+  ['Call or WhatsApp us', 'Tell us what the document is for. We confirm the details, the formalities and every charge, and you decide whether to go ahead.'],
+  ['Confirm the details with us', 'We go through the names, terms and wording the document needs.'],
+  ['Get it prepared and delivered', 'We prepare the document, arrange the formalities it needs and deliver it to your door.'],
  ];
 }
 
@@ -48,6 +58,9 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
  const group=groupOf(service);
  const certificate=group==='Certificates';
  const options=optionsOf(service);
+ const words=shortName(service).split(' ');
+ const lastWord=words.pop();
+ const headWords=words.join(' ');
  const sectionTitle=(Icon:typeof Check,text:string)=><><span className="acc-icon" aria-hidden="true"><Icon size={18}/></span>{text}</>;
 
  return <div className="container service-page"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
@@ -55,30 +68,50 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
   <div className="service-layout">
    <div className="service-main">
     <header className="service-head">
-     <div className="service-id"><ServiceIcon service={service} size="lg"/><span className="service-group">{group}</span></div>
-     <h1>{service.name} <span className="h1-place">in Bangalore</span></h1>
+     <Place/>
+     <h1>{headWords} <span className="h1-accent">{lastWord}</span></h1>
      <p lang="kn" className="kn-name">{service.kannada}</p>
      <p className="service-desc">{service.description}</p>
     </header>
 
-    <section className="price-card" aria-labelledby="price-title">
+    {options?<section className="choose" aria-labelledby="price-title">
+     <div className="choose-head">
+      <div><h2 id="price-title">Choose what you need</h2><p>Each request has its own fee and documents.</p></div>
+      <Image className="choose-art" src="/images/clipboard.webp" alt="" width={410} height={335} loading="eager"/>
+     </div>
+     <ul className="choose-grid">{options.map(o=>{
+      const [before,amount,after]=splitPrice(o.price);
+      const wa=whatsappHref(service,o.name);
+      return <li key={o.name} className="choice">
+       <h3>{o.name}</h3>
+       {o.route&&<p className="option-route"><Scale size={16} aria-hidden="true"/>{o.route}</p>}
+       <p className="choice-price">{amount?<>{before&&<span className="choice-pre">{before}</span>}<span className="choice-amount tabular">{amount}</span>{after&&<span className="choice-post">{after}</span>}</>:<span className="choice-pre">Fee confirmed for your case</span>}</p>
+       <div className="choice-docs">
+        <p className="choice-docs-title"><FileText size={16} aria-hidden="true"/>Keep ready</p>
+        <ul className="check-list">{(typeof o.documents==='string'?[o.documents]:o.documents).map(d=>{const [label,rest]=d.includes(': ')?[d.slice(0,d.indexOf(': ')),d.slice(d.indexOf(': ')+2)]:['',d];return <li key={d}><Check size={18} aria-hidden="true"/><span>{label&&<strong>{label}: </strong>}{rest}</span></li>;})}</ul>
+       </div>
+       {wa&&<a className="btn btn-wa choice-cta" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20}/>Ask about this</a>}
+      </li>;})}</ul>
+     <div className="price-card price-extra">
+      <dl className="price-rows">{charges(service).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      <p className="price-note"><Check size={16} aria-hidden="true"/>You’ll know the full total before any work begins.</p>
+     </div>
+    </section>
+    :<section className="price-card" aria-labelledby="price-title">
      <div className="price-top">
-      <h2 id="price-title">KagazFast service fee</h2>
-      <p className="price-amount tabular">{servicePrice(service)}</p>
+      <div><h2 id="price-title">Assistance fee</h2><p className="price-amount tabular">{servicePrice(service)}</p></div>
+      <Image className="price-art" src="/images/clipboard.webp" alt="" width={410} height={335} loading="eager"/>
      </div>
      <dl className="price-rows">{charges(service).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-     <p className="price-note"><Check size={16} aria-hidden="true"/>{options?<span>The fee depends on your request; see the options below. You’ll know the full total before any work begins.</span>:'You’ll know the full total before any work begins.'}</p>
+     <p className="price-note"><Check size={16} aria-hidden="true"/>You’ll know the full total before any work begins.</p>
+    </section>}
+
+    <section className="service-steps" aria-labelledby="steps-title">
+     <h2 id="steps-title" className="section-title">How it works</h2>
+     <ol className="num-steps">{steps(service).map(([title,text],i)=><li key={title}><span className="num" aria-hidden="true">{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
     </section>
 
-    {options&&<section className="options" aria-labelledby="options-title">
-     <h2 id="options-title" className="section-title">Choose what you need</h2>
-     <ul className="option-list">{options.map(o=><li key={o.name} className="option">
-      <h3>{o.name}</h3>
-      {o.route&&<p className="option-route"><Scale size={16} aria-hidden="true"/>{o.route}</p>}
-      {o.price&&<p className="option-price tabular">{o.price}</p>}
-      {typeof o.documents==='string'?<p className="option-docs"><strong>Documents to keep ready:</strong> {o.documents}</p>:<><p className="option-docs"><strong>Documents to keep ready:</strong></p><ul className="dot-list option-docs">{o.documents.map(d=><li key={d}>{d}</li>)}</ul></>}
-     </li>)}</ul>
-    </section>}
+    <div className="info-box"><Info size={24} aria-hidden="true"/><p>{certificate?'KagazFast is a private assistance service. The issuing authority decides approval.':'KagazFast is a private assistance service. Stamp duty, notary and registration steps still apply where needed.'}</p></div>
 
     <section aria-labelledby="details-title" className="service-details">
      <h2 id="details-title" className="sr-only">Service details</h2>
@@ -86,7 +119,6 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
       {key:'included',open:true,q:sectionTitle(ListChecks,'What’s included'),a:<ul className="check-list">{service.included.map(item=><li key={item}><Check size={18} aria-hidden="true"/>{item}</li>)}</ul>},
       ...(options?[]:[{key:'documents',q:sectionTitle(FileText,'Documents to keep ready'),a:<><ul className="dot-list">{documentsOf(service).map(d=><li key={d}>{d}</li>)}</ul><p className="muted">Requirements change and depend on your purpose. We confirm the current checklist for your case before you gather anything.</p></>}]),
       {key:'eligibility',q:sectionTitle(ShieldAlert,certificate?'Eligibility and important notes':'Important notes'),a:<><p>{service.note}</p>{certificate&&<p>The issuing office decides eligibility. We help you check the requirements before you apply.</p>}</>},
-      {key:'process',q:sectionTitle(ClipboardList,'How the process works'),a:<ol className="num-list">{steps(service).map(s=><li key={s}>{s}</li>)}</ol>},
       {key:'time',q:sectionTitle(Clock,'Processing time'),a:<p>{certificate?'The issuing office sets the processing time, so we don’t promise dates. We keep you updated as your application moves.':'It depends on stamp paper, signing and any notary or registration steps. We tell you what to expect when we confirm your requirements.'}</p>},
       {key:'delivery',q:sectionTitle(Truck,'Delivery'),a:<p>We deliver the finished document to your door in Bengaluru. Delivery is charged by area and confirmed before you go ahead. Signing or notary steps may still need you in person.</p>},
      ]}/>
@@ -110,7 +142,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
 
   <section className="section related" aria-labelledby="related-title">
    <h2 id="related-title" className="section-title">Related services</h2>
-   <div className="cards">{related(service).map(s=><ServiceCard key={s.slug} service={s}/>)}</div>
+   <ServiceList services={related(service)}/>
   </section>
  </div>;
 }
