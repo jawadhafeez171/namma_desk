@@ -85,13 +85,25 @@ async function tile(size, radius) {
 }
 report('src/app/icon.png', await (await tile(96, 20)).toFile('src/app/icon.png'));
 report('src/app/apple-icon.png', await (await tile(180, 0)).toFile('src/app/apple-icon.png'));
-// favicon.ico for browsers and tools that ask for it by name: one 32px PNG inside an ICO wrapper.
-const png = await (await tile(32, 6)).toBuffer();
-const head = Buffer.alloc(22);
-head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
-head.writeUInt8(32, 6); head.writeUInt8(32, 7); head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12);
-head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
-writeFileSync('src/app/favicon.ico', Buffer.concat([head, png]));
-console.log('src/app/favicon.ico', 22 + png.length, 'bytes');
+// favicon.ico for browsers, bookmarks and Windows: 16, 32 and 48px for tabs and shortcuts, 256px for high-DPI desktops.
+// Small sizes fill more of the tile so the plane stays legible at 16px.
+async function icoTile(size) {
+ const inner = Math.round(size * (size <= 32 ? 0.9 : 0.8));
+ const plane = await sharp(mark).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
+ const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${Math.round(size * 0.18)}" fill="#ffffff"/></svg>`);
+ return sharp(bg).composite([{ input: plane, gravity: 'center' }]).png({ compressionLevel: 9 }).toBuffer();
+}
+const icoSizes = [16, 32, 48, 256];
+const pngs = await Promise.all(icoSizes.map(icoTile));
+const head = Buffer.alloc(6 + 16 * pngs.length);
+head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(pngs.length, 4);
+let offset = head.length;
+pngs.forEach((png, i) => {
+ const e = 6 + 16 * i, size = icoSizes[i] % 256; // 0 means 256 in an ICO directory entry
+ head.writeUInt8(size, e); head.writeUInt8(size, e + 1); head.writeUInt16LE(1, e + 4); head.writeUInt16LE(32, e + 6);
+ head.writeUInt32LE(png.length, e + 8); head.writeUInt32LE(offset, e + 12); offset += png.length;
+});
+writeFileSync('src/app/favicon.ico', Buffer.concat([head, ...pngs]));
+console.log('src/app/favicon.ico', offset, 'bytes,', icoSizes.join('/') + 'px');
 // The old vector icon would win over the PNGs in browsers that prefer SVG.
 rmSync('src/app/icon.svg', { force: true });
