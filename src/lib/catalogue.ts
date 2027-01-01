@@ -2,7 +2,7 @@
 // services.ts stays the source of truth for names, Kannada names, prices, slugs and notes; nothing here changes them.
 import { services, type Service } from './services';
 
-export type Group = 'Certificates' | 'Agreements' | 'Affidavits';
+export type Group = 'Certificates' | 'Agreements' | 'Affidavits' | 'Applications';
 export type Purpose = 'Education' | 'Employment' | 'Housing' | 'Family';
 export type Tone = 'blue' | 'green' | 'amber' | 'violet' | 'rose' | 'teal' | 'orange' | 'slate';
 
@@ -28,13 +28,20 @@ const extras: Record<string, Extra> = {
  'obc-certificate': { tone: 'violet', purposes: ['Education', 'Employment'], enquiry: 'an OBC certificate', aliases: 'obc o.b.c other backward class classes backward caste category ಹಿಂದುಳಿದ ವರ್ಗ' },
  'birth-certificate': { tone: 'rose', purposes: ['Family', 'Education'], enquiry: 'a birth certificate', aliases: 'birth brith janana janan dob date of birth newborn baby child late registration correction ಜನನ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಮಗು', options: [
   { name: 'Existing certificate copy', price: '₹2,000 with doorstep delivery', documents: 'Existing certificate copy or birth registration number, if available.' },
+  { name: 'Digital birth certificate', price: '₹2,000', documents: 'Birth registration number or existing certificate copy, if available, and the mobile number or email to receive the digital copy.' },
   { name: 'New registration', route: 'Through a court order', price: 'From ₹6,500', documents: 'Hospital birth report or registration acknowledgement, discharge summary, and parents’ ID and address details. For a home birth, keep the birth report and any available health worker’s record.' },
   { name: 'Name addition', route: 'Through a court order', price: 'From ₹6,500', documents: 'Existing birth certificate, applicant’s ID, and proof of the child’s name, such as a hospital or school record, Aadhaar or passport.' },
   { name: 'Name correction', route: 'Through a court order', price: 'From ₹6,500', documents: 'Existing birth certificate, applicant’s ID, and proof of the correct name, such as a hospital or school record, Aadhaar or passport. Substantive corrections may require a declaration from two people with firsthand knowledge.' },
   { name: 'Parents’ name correction', route: 'Through a court order', price: 'From ₹6,500', documents: 'Existing birth certificate and the parent’s ID showing the correct name. Substantive corrections may require a declaration from two people with firsthand knowledge.' },
   { name: 'Delayed registration', route: 'Through a court order', price: 'From ₹6,500', documents: 'Any record of the birth, such as a hospital or school record, parents’ ID and address details, and a non-availability certificate from the registrar if you have one.' },
  ] },
- 'death-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a death certificate', aliases: 'death deth dead deceased demise passed away expired late registration correction marana mrutyu ಮರಣ ಸಾವು ಮೃತ ನಿಧನ', documents: ['Details of the death: date, place and the deceased person’s name', 'Form 4 from the doctor (medical certificate of cause of death), if you have it', 'Any hospital record or earlier registration you have', 'ID proof of the applicant and how you are related'] },
+ 'death-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a death certificate', aliases: 'death deth dead deceased demise passed away expired late registration correction marana mrutyu ಮರಣ ಸಾವು ಮೃತ ನಿಧನ', options: [
+  { name: 'Existing certificate copy', price: '₹3,000 including delivery', documents: 'Existing certificate copy or registration number, and the date and place of death.' },
+  { name: 'New registration', price: '₹15,000 including delivery', documents: 'Form 4 from the doctor (medical certificate of cause of death), or Form 4A for a death at home, hospital record if any, the deceased person’s ID, and your ID and how you are related.' },
+  { name: 'Delayed registration', route: 'Through a court order', price: '₹15,000 including delivery', documents: ['Form 4 from the doctor or other proof of the death, a non-availability certificate from the registrar if you have one, the deceased person’s ID, and your ID and how you are related.', 'Includes: the two newspaper publications the process needs.'] },
+  { name: 'Name correction', price: '₹15,000 including delivery', documents: 'Existing death certificate, proof of the correct name such as Aadhaar, voter ID or passport, and your ID.' },
+  { name: 'Other details correction', price: '₹15,000 including delivery', documents: 'Existing death certificate and proof of the correct detail, such as date or place of death, or a parent’s or spouse’s name, and your ID.' },
+ ] },
  'notarised-affidavit': { tone: 'amber', purposes: ['Employment', 'Housing', 'Family'], enquiry: 'a standard notarised affidavit', aliases: 'affidavit afidavit affadavit affidavid afidavid notary notery notory notarized notarised sworn statement self declaration undertaking stamp paper ಅಫಿಡವಿಟ್ ನೋಟರಿ ಪ್ರಮಾಣ ಪತ್ರ', documents: ['What the affidavit is for', 'The facts or wording it needs to include', 'ID proof of the person making it'] },
  'rental-agreement': { tone: 'blue', purposes: ['Housing'], enquiry: 'a rental agreement', aliases: 'rent rental rentel agreement agrement aggrement lease leave and licence license tenancy tenant owner landlord house flat pg karar ಬಾಡಿಗೆ ಕರಾರು ಲೀಸ್ ಮನೆ', documents: rentalDocuments, options: [
   { name: 'Rental agreement', price: '₹999', extra: 'Plus stamp duty, notary and delivery, if required', documents: rentalDocuments },
@@ -52,9 +59,12 @@ const extras: Record<string, Extra> = {
  'non-creamy-layer-certificate': { tone: 'orange', purposes: ['Education', 'Employment'], enquiry: 'a non-creamy-layer certificate', aliases: 'ncl non creamy noncreamy layer creamylayer obc ನಾನ್ ಕ್ರೀಮಿ' },
  'family-tree-attestation': { tone: 'amber', purposes: ['Family'], enquiry: 'a family tree attestation', aliases: 'family tree vamshavruksha vamshavriksha vamsha vruksha vamsavruksha genealogy ವಂಶವೃಕ್ಷ ವಂಶ ವೃಕ್ಷ ಕುಟುಂಬ', documents: ['Details of the family members to include', 'ID proof of the applicant', 'What the document will be used for'] },
  'surviving-family-members-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a surviving family members certificate', aliases: 'surviving survivor family members legal heir heirship death pension ಮೃತರ ಕುಟುಂಬ ವಾರಸುದಾರ', documents: ['Details of the deceased and the surviving family members', 'ID proof of the applicant', 'What the certificate will be used for'] },
+ 'succession-certificate': { tone: 'slate', purposes: ['Family'], enquiry: 'a succession certificate', aliases: 'succession sucession succesion certificate legal heir heirship inheritance bank deposit shares claim deceased court civil court ಉತ್ತರಾಧಿಕಾರ ವಾರಸುದಾರ', documents: ['Death certificate of the deceased person', 'Details of the legal heirs and how each is related', 'Details of the debts and securities to claim, such as bank accounts, deposits or shares', 'ID and address proof of the person applying'] },
+ 'passport-application': { tone: 'blue', purposes: ['Employment', 'Family'], enquiry: 'a passport application', aliases: 'passport pasport passprt new passport renewal reissue tatkal passport seva psk travel abroad ಪಾಸ್‌ಪೋರ್ಟ್ ಪಾಸ್ಪೋರ್ಟ್', documents: ['Proof of date of birth, such as a birth certificate', 'Proof of your current address, such as Aadhaar', 'Your old passport, if you are renewing', 'Any other ID, such as PAN or voter ID'] },
+ 'hajj-application': { tone: 'teal', purposes: ['Family'], enquiry: 'a Hajj application', aliases: 'hajj haj hajj committee pilgrimage makkah mecca umrah ಹಜ್', documents: ['A valid passport for each applicant', 'Proof of address, such as Aadhaar', 'Passport-size photos', 'Details of everyone applying together'] },
 };
 
-export const groupOf = (s: Service): Group => s.icon === 'rental' ? 'Agreements' : s.icon === 'affidavit' ? 'Affidavits' : 'Certificates';
+export const groupOf = (s: Service): Group => s.icon === 'application' ? 'Applications' : s.icon === 'rental' ? 'Agreements' : s.icon === 'affidavit' ? 'Affidavits' : 'Certificates';
 export const extraOf = (s: Service) => extras[s.slug];
 export const optionsOf = (s: Service) => extras[s.slug].options;
 export const documentsOf = (s: Service) => extras[s.slug].documents ?? certificateDocuments;
@@ -68,6 +78,7 @@ export const groups: { id: Group; kn: string }[] = [
  { id: 'Certificates', kn: 'ಪ್ರಮಾಣಪತ್ರಗಳು' },
  { id: 'Agreements', kn: 'ಒಪ್ಪಂದಗಳು' },
  { id: 'Affidavits', kn: 'ಅಫಿಡವಿಟ್‌ಗಳು' },
+ { id: 'Applications', kn: 'ಅರ್ಜಿಗಳು' },
 ];
 export const purposes: { id: Purpose; kn: string }[] = [
  { id: 'Education', kn: 'ಶಿಕ್ಷಣ' },

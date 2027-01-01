@@ -16,8 +16,9 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 function charges(service: Service): [string, string][] {
  const group = groupOf(service);
  return [
-  ['Government charges', group === 'Agreements' ? 'Stamp duty and registration, if they apply' : group === 'Affidavits' ? 'Stamp paper and notary charges, if they apply' : 'Official fee, if any, paid separately'],
-  ['Delivery', 'Charged by area, quoted for your address'],
+  ...(service.inclusive ? [['Government charges', 'Included in the price'], ['Delivery', 'Included in the price']] as [string, string][] : [
+  ['Government charges', group === 'Applications' ? 'Official application fee, paid separately' : group === 'Agreements' ? 'Stamp duty and registration, if they apply' : group === 'Affidavits' ? 'Stamp paper and notary charges, if they apply' : 'Official fee, if any, paid separately'],
+  ['Delivery', group === 'Applications' ? 'Only if you need documents picked up or dropped off' : 'Charged by area, quoted for your address']] as [string, string][]),
   ['Other expenses', 'Only if agreed with you first'],
  ];
 }
@@ -31,6 +32,11 @@ function splitPrice(price?: string): [string, string, string] {
 /** The three steps, as a title and a line of detail each. */
 function steps(service: Service): [string, string][] {
  const certificate = groupOf(service) === 'Certificates';
+ if (groupOf(service) === 'Applications') return [
+  ['Call or WhatsApp us', 'Tell us what you’re applying for. We confirm the checklist, the steps and every charge, and you decide whether to go ahead.'],
+  ['Review your documents with us', 'We check your documents against the official checklist before anything is submitted.'],
+  ['Get help with your application', 'We help you fill in and submit the application, as far as the official rules allow, and tell you what happens next.'],
+ ];
  return certificate ? [
   ['Call or WhatsApp us', 'Tell us what the certificate is for. We confirm the checklist, the steps and every charge, and you decide whether to go ahead.'],
   ['Review your documents with us', 'We check your documents against the checklist before anything is submitted.'],
@@ -43,10 +49,10 @@ function steps(service: Service): [string, string][] {
 }
 
 function faqs(service: Service): [string, string][] {
- const certificate = groupOf(service) === 'Certificates';
+ const certificate = groupOf(service) === 'Certificates' || groupOf(service) === 'Applications';
  const fee = service.price === null ? servicePrice(service) : money(service.price);
  return [
-  [`Is the ${fee} a government fee?`, `No. ${fee} is KagazFast’s private fee for our help. ${certificate ? 'Any official fee is separate' : 'Stamp duty, notary or registration charges, where they apply, are separate'}, and so is delivery. You’ll know the full total before any work begins.`],
+  service.price === null ? [`Is your fee a government fee?`, `No. Our fee is KagazFast’s private fee for our help, and we quote it for your case. Court fees, any official charges and delivery are separate. You’ll know the full total before any work begins.`] : service.inclusive ? [`Is the price the total?`, `Yes. KagazFast’s price for each request is the total, including official fees and delivery to your door. You’ll know the price before any work begins.`] : [`Is the ${fee} a government fee?`, `No. ${fee} is KagazFast’s private fee for our help. ${certificate ? 'Any official fee is separate' : 'Stamp duty, notary or registration charges, where they apply, are separate'}, and so is delivery. You’ll know the full total before any work begins.`],
   certificate
    ? ['Can you guarantee approval or a date?', 'No. The issuing office decides eligibility, verification, approval and how long it takes. We help you prepare properly and keep you informed.']
    : ['Do I need to be present for signing?', 'Often, yes. Signing, identity checks and notary steps may need you in person, and delivery can’t replace them. We tell you upfront what applies to you.'],
@@ -57,7 +63,8 @@ function faqs(service: Service): [string, string][] {
 export default async function ServicePage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const service=services.find(s=>s.slug===slug);if(!service)notFound();
  const schema=[{'@context':'https://schema.org','@type':'Service',name:`${service.name} in Bangalore`,serviceType:service.name,description:seo[slug].description,url:`https://www.kagazfast.com/services/${service.slug}/`,areaServed:{'@type':'City',name:'Bangalore'},provider:{'@type':'Organization',name:'KagazFast.com',url:'https://www.kagazfast.com',email:'kagazfast@gmail.com'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://www.kagazfast.com/'},{'@type':'ListItem',position:2,name:'Services',item:'https://www.kagazfast.com/services/'},{'@type':'ListItem',position:3,name:service.name,item:`https://www.kagazfast.com/services/${service.slug}/`}]}];
  const group=groupOf(service);
- const certificate=group==='Certificates';
+ const application=group==='Applications';
+ const certificate=group==='Certificates'||application;
  const options=optionsOf(service);
  const words=shortName(service).split(' ');
  const lastWord=words.pop();
@@ -122,7 +129,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
       ...(options?[]:[{key:'documents',q:sectionTitle(FileText,'Documents to keep ready'),a:<><ul className="dot-list">{documentsOf(service).map(d=><li key={d}>{d}</li>)}</ul><p className="muted">Requirements change and depend on your purpose. We confirm the current checklist for your case before you gather anything.</p></>}]),
       {key:'eligibility',q:sectionTitle(ShieldAlert,certificate?'Eligibility and important notes':'Important notes'),a:<><p>{service.note}</p>{certificate&&<p>The issuing office decides eligibility. We help you check the requirements before you apply.</p>}</>},
       {key:'time',q:sectionTitle(Clock,'Processing time'),a:<p>{certificate?'The issuing office sets the processing time, so we don’t promise dates. We keep you updated as your application moves.':'It depends on stamp paper, signing and any notary or registration steps. We tell you what to expect when we confirm your requirements.'}</p>},
-      {key:'delivery',q:sectionTitle(Truck,'Delivery'),a:<p>We deliver the finished document to your door in Bengaluru. Delivery is charged by area and confirmed before you go ahead. Signing or notary steps may still need you in person.</p>},
+      {key:'delivery',q:sectionTitle(Truck,'Delivery'),a:application?<p>The issuing authority sends the result to you directly. If you need documents picked up or dropped off, we arrange it and confirm the charge first.</p>:<p>We deliver the finished document to your door in Bengaluru. {service.inclusive?'Delivery is included in the price.':'Delivery is charged by area and confirmed before you go ahead.'} Signing or notary steps may still need you in person.</p>},
      ]}/>
     </section>
 

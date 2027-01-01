@@ -49,7 +49,7 @@ export default function Home() {return <>
   <h2 id="popular-title" className="section-title"><T en="Popular services" kn="ಜನಪ್ರಿಯ ಸೇವೆಗಳು"/></h2>
   <PopularServices/>
   <Link prefetch={false} href="/services/" className="btn btn-outline btn-block explore"><T en={`Explore all ${services.length} services`} kn={`ಎಲ್ಲಾ ${services.length} ಸೇವೆಗಳನ್ನು ನೋಡಿ`}/><ArrowRight size={18} aria-hidden="true"/></Link>
-  <p className="fineprint">Prices are KagazFast’s service fee. Government charges and delivery are separate, and you’ll know the full total before any work begins.</p>
+  <p className="fineprint">Prices are KagazFast’s service fee. Unless a price says otherwise, government charges and delivery are separate. You’ll know the full total before any work begins.</p>
  </section>
 
  <section className="section container" aria-labelledby="how-title">

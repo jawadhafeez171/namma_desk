@@ -32,7 +32,8 @@ export function Directory() {
 
  const sections = [
   { id: 'certificates', en: 'Certificates', kannada: 'ಪ್ರಮಾಣಪತ್ರಗಳು', items: services.filter(s => groupOf(s) === 'Certificates') },
-  { id: 'legal', en: 'Legal documents', kannada: 'ಕಾನೂನು ದಾಖಲೆಗಳು', items: services.filter(s => groupOf(s) !== 'Certificates') },
+  { id: 'legal', en: 'Legal documents', kannada: 'ಕಾನೂನು ದಾಖಲೆಗಳು', items: services.filter(s => groupOf(s) === 'Agreements' || groupOf(s) === 'Affidavits') },
+  { id: 'applications', en: 'Applications', kannada: 'ಅರ್ಜಿಗಳು', items: services.filter(s => groupOf(s) === 'Applications') },
  ];
  const heading = !matches.length ? (kn ? 'ಯಾವುದೇ ಸೇವೆ ಸಿಗಲಿಲ್ಲ' : 'No services found') : kn ? `${matches.length} ಸೇವೆಗಳು` : `${matches.length} service${matches.length === 1 ? '' : 's'} found`;
  const chip = (id: Filter, label: string, kannada: string, Icon?: LucideIcon) =>
@@ -74,7 +75,7 @@ export function Directory() {
        </div>
       </div>}
     </>}
-   <p className="fineprint">Prices are KagazFast’s service fee. Government charges and delivery are separate, and you’ll know the full total before any work begins.</p>
+   <p className="fineprint">Prices are KagazFast’s service fee. Unless a price says otherwise, government charges and delivery are separate. You’ll know the full total before any work begins.</p>
   </div>
  </div>;
 }
