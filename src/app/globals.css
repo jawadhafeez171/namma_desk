@@ -301,6 +301,11 @@ input{caret-color:var(--teal)}
 .bar-item[aria-current]{color:#9fe3da}
 /* The Call button rises out of the bar: a vermilion circle with a white ring. */
 .bar-call-btn{display:grid;place-items:center;width:60px;height:60px;margin-top:-32px;border:4px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 6px 16px rgb(217 45 32 / .4)}
+.bar-flip{display:block;height:1.2em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.bar-flip-track{display:flex;flex-direction:column}
+.bar-flip-track>span{display:block;height:1.2em;white-space:nowrap;text-align:center}
+@media(prefers-reduced-motion:no-preference){.bar-flip-track{animation:bar-flip 9s cubic-bezier(.65,0,.35,1) 2s infinite}}
+@keyframes bar-flip{0%,42%{transform:translateY(0)}50%,92%{transform:translateY(-33.333%)}100%{transform:translateY(-66.667%)}}
 .bar-call-btn svg{width:26px;height:26px;color:#fff;fill:currentColor;stroke-width:1.5}
 
 /* ---------- Inner pages ---------- */

@@ -7,8 +7,8 @@ const report = (target, info) => console.log(`${target}: ${info.width}x${info.he
 
 await mkdir('public/images', { recursive: true });
 
-// Homepage hero: a doorstep handover. Phones and tablets get the close framing; desktop gets the wide one,
-// whose plain wall on the left carries the headline. WebP only: every browser the site supports reads it.
+// The doorstep handover photo in "Why KagazFast" on the homepage. WebP only: every browser the site supports reads it.
+// (The wide framing, doorstep-wide.png, is only used for share image A in prepare-og.mjs.)
 async function webp(source, name, widths) {
  for (const width of widths) {
   const target = `public/images/${name}-${width}.webp`;
@@ -16,7 +16,6 @@ async function webp(source, name, widths) {
  }
 }
 await webp('assets/generated/hero/doorstep.png', 'doorstep', [480, 768, 1080]);
-await webp('assets/generated/hero/doorstep-wide.png', 'doorstep-wide', [1280, 1817]);
 
 // Illustrations cut from the design mockups in assets/design/mockups/.
 

@@ -29,7 +29,7 @@ With the preview running, `npm run test:e2e` checks routes, metadata, search, fi
 
 ## Website images
 
-The layout follows the three mockups in `assets/design/mockups/` (home, services and a service page). The homepage hero is a generated doorstep-handover photo in two framings, kept in `assets/generated/hero/`: `doorstep.png` for phones and tablets and `doorstep-wide.png` for desktop, where the headline sits on its plain wall. The folder and clipboard illustrations are cut from the mockups. All are illustrative, not photographs of actual staff or clients. `node scripts/prepare-images.mjs` builds the served files: the hero as WebP at 480/768/1080px (close) and 1280/1817px (wide), and the two illustrations as WebP with their mint background made transparent. Older generated images and their briefs remain in `assets/generated/`.
+The layout follows the three mockups in `assets/design/mockups/` (home, services and a service page). The homepage hero shows the KagazFast paper plane. The "Why KagazFast" section shows a generated doorstep-handover photo, `assets/generated/hero/doorstep.png`; a wide framing, `doorstep-wide.png`, is kept for share image A. The folder and clipboard illustrations are cut from the mockups. All are illustrative, not photographs of actual staff or clients. `node scripts/prepare-images.mjs` builds the served files: the doorstep photo as WebP at 480/768/1080px, and the two illustrations as WebP with their mint background made transparent. Older generated images and their briefs remain in `assets/generated/`.
 
 ## Publication status
 
