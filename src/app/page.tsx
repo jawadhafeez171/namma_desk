@@ -1,13 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Info, LockKeyhole, MapPinned, ReceiptIndianRupee, Truck, UserRoundCheck, type LucideIcon } from 'lucide-react';
 import { ContactButtons } from '@/components/contact';
 import { PopularServices } from '@/components/popular-services';
-import { HeroImage } from '@/components/hero-image';
 import { Accordion, Place } from '@/components/ui';
 import { services, servicePrice, money, phone, email } from '@/lib/services';
 import { HeroSearch } from '@/components/hero-search';
-import { HeroPlane } from '@/components/hero-plane';
+import { HeroPlane, HeroPlaneBig } from '@/components/hero-plane';
 import { T } from '@/components/t';
 export const metadata={alternates:{canonical:'/'},openGraph:{url:'/'}};
 
@@ -66,7 +64,6 @@ export default function Home() {return <>
  <section className="hero">
   <div className="container hero-grid">
    <div className="hero-copy">
-    <HeroImage/>
     <HeroPlane/>
     <Place/>
     <h1><T en="Certificates, corrections & applications," kn="ಪ್ರಮಾಣಪತ್ರಗಳು, ತಿದ್ದುಪಡಿಗಳು ಮತ್ತು ಅರ್ಜಿಗಳು,"/> <span className="accent"><T en="done for you." kn="ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ."/></span></h1>
@@ -75,6 +72,7 @@ export default function Home() {return <>
     <ul className="hero-quick" aria-label="Popular services and prices">{quick.map(q => <li key={q.slug}><Link prefetch={false} href={`/services/${q.slug}/`}><T en={q.en} kn={q.kn}/><span className="hero-quick-fee tabular"><T en={q.fee} kn={q.feeKn}/></span></Link></li>)}</ul>
     <ContactButtons className="hero-contact" number/>
    </div>
+   <HeroPlaneBig/>
   </div>
  </section>
 
@@ -97,8 +95,10 @@ export default function Home() {return <>
 
  <section className="band" aria-labelledby="why-title"><div className="container section">
   <h2 id="why-title" className="section-title"><T en="Why KagazFast" kn="ಕಾಗಜ್‌ಫಾಸ್ಟ್ ಏಕೆ"/></h2>
-  {/* Phones only: the full doorstep photo, which the hero shows as a thumbnail there. */}
-  <figure className="why-photo"><Image src="/images/doorstep-768.webp" sizes="100vw" width={1080} height={608} loading="lazy" alt="A KagazFast courier handing a document envelope to a customer at her front door"/></figure>
+  {/* The doorstep handover, which used to be the hero photo on larger screens. */}
+  <figure className="why-photo">
+   <img src="/images/doorstep-768.webp" srcSet="/images/doorstep-480.webp 480w, /images/doorstep-768.webp 768w, /images/doorstep-1080.webp 1080w" sizes="(min-width: 1280px) 1200px, 100vw" width={1080} height={608} loading="lazy" decoding="async" alt="A KagazFast courier handing a document envelope to a customer at her front door"/>
+  </figure>
   <ul className="reasons">
    {reasons.map(([Icon,title,text])=><li key={title}><span className="reason-icon" aria-hidden="true"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div></li>)}
    <li className="independent"><Info size={20} aria-hidden="true"/><div><h3>Independent and private</h3><p>KagazFast is a private paperwork service with no link to any government department. We don’t issue certificates. The issuing office decides every application.</p></div></li>

@@ -31,7 +31,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
    <div className="footer-top">
     <div className="footer-brand">
      <Link prefetch={false} href="/" className="footer-logo" aria-label="KagazFast home"><Image src="/brand/kagazfast-mark.webp" alt="" width={151} height={120}/><Image src="/brand/kagazfast-wordmark.webp" alt="" width={480} height={96}/></Link>
-     <p><T en="Paperwork help for Bengaluru: rental agreements, affidavits and certificate applications, delivered to your door." kn="ಬೆಂಗಳೂರಿಗೆ ದಾಖಲೆ ಸಹಾಯ: ಬಾಡಿಗೆ ಒಪ್ಪಂದಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರ ಅರ್ಜಿಗಳು, ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ."/></p>
+     <p><T en="Paperwork help for Bengaluru: certificates, corrections, applications and more, delivered to your door." kn="ಬೆಂಗಳೂರಿಗೆ ದಾಖಲೆ ಸಹಾಯ: ಪ್ರಮಾಣಪತ್ರಗಳು, ತಿದ್ದುಪಡಿಗಳು, ಅರ್ಜಿಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು, ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ."/></p>
      {phoneDisplay&&<p className="footer-phone tabular">{phoneDisplay}</p>}<p className="footer-email"><a href={`mailto:${email}`}>{email}</a></p>
      <ContactButtons className="footer-contact"/>
     </div>
