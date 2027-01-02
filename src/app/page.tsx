@@ -4,7 +4,7 @@ import { ContactButtons } from '@/components/contact';
 import { PopularServices } from '@/components/popular-services';
 import { HeroImage } from '@/components/hero-image';
 import { Accordion, Place } from '@/components/ui';
-import { services } from '@/lib/services';
+import { services, phone, email } from '@/lib/services';
 import { T } from '@/components/t';
 export const metadata={alternates:{canonical:'/'},openGraph:{url:'/'}};
 
@@ -32,7 +32,25 @@ const faqs: [string, string][] = [
  ['Is KagazFast a government office?', 'No. We are a private service with no link to any government department, and we don’t issue certificates. We prepare your papers, help you apply and deliver the result.'],
 ];
 
+
+/** Business details for search engines: who we are, how to reach us, where we work and what we charge. */
+const site = 'https://www.kagazfast.com';
+const businessSchema = [{
+ '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${site}/#business`,
+ name: 'KagazFast', alternateName: 'KagazFast.com', url: `${site}/`,
+ description: 'Private paperwork assistance in Bangalore (Bengaluru): rent and lease agreements, notarised affidavits, certificate applications, and passport and Hajj application help, with doorstep delivery.',
+ logo: `${site}/apple-icon.png`, image: `${site}/opengraph-image.jpg`,
+ ...(phone ? { telephone: phone } : {}), email,
+ areaServed: { '@type': 'City', name: 'Bangalore', alternateName: 'Bengaluru' },
+ priceRange: '₹600–₹15,000', currenciesAccepted: 'INR', knowsLanguage: ['en', 'kn'],
+ hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Paperwork services', itemListElement: services.map(s => ({
+  '@type': 'Offer', url: `${site}/services/${s.slug}/`, itemOffered: { '@type': 'Service', name: s.name },
+  ...(s.price === null ? {} : s.from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'INR' } } : { price: s.price, priceCurrency: 'INR' }),
+ })) },
+}, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, name: 'KagazFast', url: `${site}/`, publisher: { '@id': `${site}/#business` } }];
+
 export default function Home() {return <>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(businessSchema)}}/>
  <section className="hero">
   <div className="container hero-grid">
    <div className="hero-copy">

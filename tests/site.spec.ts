@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {mkdir} from 'node:fs/promises';
 import {services} from '../src/lib/services';
-const routes=['/','/services/','/pricing/','/areas/','/about/','/contact/','/guides/','/privacy/','/terms/','/disclaimer/','/service-policy/',...services.map(s=>`/services/${s.slug}/`)];
+const routes=['/','/services/','/pricing/','/areas/','/about/','/contact/','/guides/','/guides/rent-agreement-bangalore/','/privacy/','/terms/','/disclaimer/','/service-policy/',...services.map(s=>`/services/${s.slug}/`)];
 
 test('all public pages render with correct local links and draft indexing',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));

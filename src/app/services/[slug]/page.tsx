@@ -121,6 +121,7 @@ export default async function ServicePage({params}:{params:Promise<{slug:string}
     </section>
 
     <div className="info-box"><Info size={24} aria-hidden="true"/><p>{certificate?'KagazFast is a private assistance service. The issuing authority decides approval.':'KagazFast is a private assistance service. Stamp duty, notary and registration steps still apply where needed.'}</p></div>
+    {slug==='rental-agreement'&&<p className="guide-link"><Link prefetch={false} href="/guides/rent-agreement-bangalore/">Read our rent agreement guide: stamp duty, notary and registration in Bangalore</Link></p>}
 
     <section aria-labelledby="details-title" className="service-details">
      <h2 id="details-title" className="sr-only">Service details</h2>
