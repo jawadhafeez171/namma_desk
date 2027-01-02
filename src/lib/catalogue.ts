@@ -72,7 +72,7 @@ export const documentsOf = (s: Service) => extras[s.slug].documents ?? certifica
 export const shortName = (s: Service) => s.name.replace(/ help( for |$)/, '$1');
 
 /** The six services shown first on the homepage. */
-export const popular = ['rental-agreement', 'notarised-affidavit', 'income-certificate', 'caste-certificate', 'birth-certificate', 'obc-certificate'];
+export const popular = ['birth-certificate', 'death-certificate', 'income-certificate', 'caste-certificate', 'obc-certificate', 'succession-certificate', 'rental-agreement', 'notarised-affidavit'];
 
 export const groups: { id: Group; kn: string }[] = [
  { id: 'Certificates', kn: 'ಪ್ರಮಾಣಪತ್ರಗಳು' },

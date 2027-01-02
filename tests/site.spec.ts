@@ -24,13 +24,13 @@ test('search handles English, Kannada and misspellings; filters, empty state and
  await page.getByRole('button',{name:'Show all services'}).click();await expect(cards).toHaveCount(services.length);
 });
 
-test('homepage shows six popular services and reaches the whole catalogue',async({page})=>{
+test('homepage shows eight popular services, certificates first, and reaches the whole catalogue',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- const rows=page.locator('.popular .svc');await expect(rows).toHaveCount(6);await expect(rows.first()).toContainText(/₹\d/);
+ const rows=page.locator('.popular .svc');await expect(rows).toHaveCount(8);await expect(rows.first()).toContainText('Birth certificate');await expect(rows.first()).toContainText(/₹\d/);
  await expect(page.getByRole('link',{name:new RegExp(`Explore all ${services.length} services`)})).toHaveAttribute('href','/services/');
  await page.getByRole('button',{name:'Housing',exact:true}).click();await expect(rows.filter({hasText:'Rental agreement'})).toHaveCount(1);
  await page.getByRole('button',{name:'Certificates',exact:true}).click();await expect(rows).toHaveCount(15);
- await page.getByRole('button',{name:'Popular',exact:true}).click();await expect(rows).toHaveCount(6);
+ await page.getByRole('button',{name:'Popular',exact:true}).click();await expect(rows).toHaveCount(8);
 });
 
 test('the headline and the service search are in the first phone viewport',async({page})=>{
@@ -56,7 +56,7 @@ test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})
 test('Kannada toggle switches labels and service names, and persists',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
  await page.getByRole('button',{name:'ಕನ್ನಡ'}).click();
- await expect(page.locator('h1')).toHaveText('ಪ್ರಮಾಣಪತ್ರಗಳು, ತಿದ್ದುಪಡಿಗಳು ಮತ್ತು ಅರ್ಜಿಗಳು, ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ.');await expect(page.locator('.popular .svc').first()).toContainText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ');
+ await expect(page.locator('h1')).toHaveText('ಪ್ರಮಾಣಪತ್ರಗಳು, ತಿದ್ದುಪಡಿಗಳು ಮತ್ತು ಅರ್ಜಿಗಳು, ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ.');await expect(page.locator('.popular .svc').first()).toContainText('ಜನನ ಪ್ರಮಾಣಪತ್ರ');
  await page.goto('/services/');await expect(page.locator('.page-head .place')).toHaveText('ಬೆಂಗಳೂರು');await expect(page.locator('.svc-group h2').first()).toHaveText('ಪ್ರಮಾಣಪತ್ರಗಳು');
  await page.getByRole('button',{name:'English'}).click();await expect(page.locator('.page-head .place')).toHaveText('Bengaluru');
 });

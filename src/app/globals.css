@@ -151,7 +151,8 @@ input{caret-color:var(--teal)}
 .hero-plane-trail{position:absolute;inset:0;width:100%;height:100%;color:var(--teal);opacity:.7}
 .hero-plane-img{position:absolute;right:0;top:0;width:74%;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 8px 10px rgb(23 23 23 / .14))}
 .hero-search,.hero-quick{clear:both}
-@media(min-width:768px){.hero-plane{display:none}}
+/* Wider screens: the plane shares the first row with the location line; its trail starts just after “Bengaluru”. */
+@media(min-width:768px){.hero-copy>.hero-plane{grid-row:1;justify-self:start;float:none;width:124px;height:104px;margin:0 0 -8px 104px}.hero-copy>.place{grid-row:1;align-self:end}}
 /* Motion: the trail draws itself, the plane arrives at its end, then bobs gently now and then. */
 .hero-plane-reveal{stroke-dasharray:1;stroke-dashoffset:0}
 @media(prefers-reduced-motion:no-preference){
@@ -282,6 +283,8 @@ input{caret-color:var(--teal)}
 .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 .footer-links a{display:flex;align-items:center;min-height:44px;color:var(--text-2)}
 @media(hover:hover){.footer-links a:hover{color:var(--teal)}}
+.footer-credit{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){.footer-credit:hover{color:var(--teal)}}
 .footer-bottom{display:grid;gap:8px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
 
 /* ---------- Contact bar (phones and tablets) ---------- */

@@ -39,7 +39,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
    </div>
    <div className="footer-bottom">
     <p>KagazFast is a private paperwork service with no link to any government department. We do not issue certificates and cannot guarantee approvals or timelines.</p>
-    <p>© {new Date().getFullYear()} KagazFast.com</p>
+    <p>© {new Date().getFullYear()} KagazFast.com · <T en="Website by" kn="ವೆಬ್‌ಸೈಟ್:"/> <a className="footer-credit" href="https://hafeezstudio.com" target="_blank" rel="noopener">Hafeez Studio</a></p>
    </div>
   </div></footer>
   <ContactBar/>
