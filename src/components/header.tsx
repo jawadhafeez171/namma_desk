@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronRight, Menu, Phone, X } from 'lucide-react';
 import { callHref, ContactButtons, whatsappHref, WhatsAppIcon } from './contact';
 import { LangToggle } from './lang';
+import { phoneDisplay } from '@/lib/services';
 import { T } from './t';
 
 export const navLinks = [
@@ -54,7 +55,7 @@ export function Header() {
    </nav>
    <div className="header-actions">
     <LangToggle/>
-    {callHref && <a className="btn btn-primary btn-sm desktop-only" href={callHref}><Phone size={16} aria-hidden="true"/><T en="Call now" kn="ಈಗ ಕರೆ ಮಾಡಿ"/></a>}
+    {callHref && <a className="btn btn-primary btn-sm desktop-only" href={callHref}><Phone size={16} aria-hidden="true"/><span className="tabular"><span className="sr-only">Call </span>{phoneDisplay}</span></a>}
     {wa && <a className="btn btn-wa btn-sm desktop-only" href={wa} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18}/>WhatsApp</a>}
     <button ref={toggleRef} type="button" className="menu-toggle" aria-expanded={open} aria-controls="menu-sheet" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
    </div>

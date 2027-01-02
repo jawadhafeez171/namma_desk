@@ -50,7 +50,7 @@ const site = 'https://www.kagazfast.com';
 const businessSchema = [{
  '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${site}/#business`,
  name: 'KagazFast', alternateName: 'KagazFast.com', url: `${site}/`,
- description: 'Private paperwork assistance in Bangalore (Bengaluru): rent and lease agreements, notarised affidavits, certificate applications, and passport and Hajj application help, with doorstep delivery.',
+ description: 'Private paperwork assistance in Bangalore (Bengaluru): birth, death and succession certificates, corrections, applications, agreements and affidavits, with doorstep delivery.',
  logo: `${site}/apple-icon.png`, image: `${site}/opengraph-image.jpg`,
  ...(phone ? { telephone: phone } : {}), email,
  areaServed: { '@type': 'City', name: 'Bangalore', alternateName: 'Bengaluru' },
@@ -59,7 +59,7 @@ const businessSchema = [{
   '@type': 'Offer', url: `${site}/services/${s.slug}/`, itemOffered: { '@type': 'Service', name: s.name },
   ...(s.price === null ? {} : s.from ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'INR' } } : { price: s.price, priceCurrency: 'INR' }),
  })) },
-}, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, name: 'KagazFast', url: `${site}/`, publisher: { '@id': `${site}/#business` } }];
+}, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`, name: 'KagazFast', alternateName: ['KagazFast.com', 'Kagaz Fast'], url: `${site}/`, publisher: { '@id': `${site}/#business` } }];
 
 export default function Home() {return <>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(businessSchema)}}/>
@@ -73,7 +73,7 @@ export default function Home() {return <>
     <p className="hero-lead"><T en="Published prices, the full cost before we start, and doorstep delivery in Bengaluru." kn="ಪ್ರಕಟಿತ ದರಗಳು, ಕೆಲಸಕ್ಕೆ ಮೊದಲೇ ಪೂರ್ಣ ವೆಚ್ಚ, ಮತ್ತು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ವಿತರಣೆ."/></p>
     <HeroSearch/>
     <ul className="hero-quick" aria-label="Popular services and prices">{quick.map(q => <li key={q.slug}><Link prefetch={false} href={`/services/${q.slug}/`}><T en={q.en} kn={q.kn}/><span className="hero-quick-fee tabular"><T en={q.fee} kn={q.feeKn}/></span></Link></li>)}</ul>
-    <ContactButtons className="hero-contact"/>
+    <ContactButtons className="hero-contact" number/>
    </div>
   </div>
  </section>
