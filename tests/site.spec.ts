@@ -33,10 +33,10 @@ test('homepage shows six popular services and reaches the whole catalogue',async
  await page.getByRole('button',{name:'Popular',exact:true}).click();await expect(rows).toHaveCount(6);
 });
 
-test('the headline and the first popular service are in the first phone viewport',async({page})=>{
+test('the headline and the service search are in the first phone viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
  await expect(page.locator('h1')).toBeInViewport();
- const bar=await page.locator('.contact-bar').boundingBox();const row=await page.locator('.popular .svc').first().boundingBox();
+ const bar=await page.locator('.contact-bar').boundingBox();const row=await page.locator('.hero-search input').boundingBox();
  expect(row!.y+row!.height).toBeLessThanOrEqual(bar!.y);
 });
 
@@ -56,7 +56,7 @@ test('mobile menu, contact bar, prefilled WhatsApp and accordions',async({page})
 test('Kannada toggle switches labels and service names, and persists',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
  await page.getByRole('button',{name:'ಕನ್ನಡ'}).click();
- await expect(page.locator('h1')).toHaveText('ದಾಖಲೆ ಕೆಲಸ ಸುಲಭ.');await expect(page.locator('.popular .svc').first()).toContainText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ');
+ await expect(page.locator('h1')).toHaveText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ, ಅಫಿಡವಿಟ್ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳು, ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ.');await expect(page.locator('.popular .svc').first()).toContainText('ಬಾಡಿಗೆ ಒಪ್ಪಂದ');
  await page.goto('/services/');await expect(page.locator('.page-head .place')).toHaveText('ಬೆಂಗಳೂರು');await expect(page.locator('.svc-group h2').first()).toHaveText('ಪ್ರಮಾಣಪತ್ರಗಳು');
  await page.getByRole('button',{name:'English'}).click();await expect(page.locator('.page-head .place')).toHaveText('Bengaluru');
 });
@@ -89,3 +89,5 @@ test('every service page keeps its price, contact and caveats',async({page})=>{
 test('unknown routes return 404 and crawler policy stays closed',async({request})=>{expect((await request.get('/missing-page/')).status()).toBe(404);expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');expect(await (await request.get('/sitemap.xml')).text()).toContain('https://www.kagazfast.com/services/rental-agreement/');});
 
 test('guide topics collapse, and a link to one opens it',async({page})=>{await page.goto('/guides/');const topics=page.locator('.guide-acc details');await expect(topics).toHaveCount(3);for(const d of await topics.all())expect(await d.evaluate(e=>(e as HTMLDetailsElement).open)).toBe(false);await page.locator('#notary summary').click();await expect(page.locator('#notary')).toHaveAttribute('open','');await page.goto('/guides/#rental');await expect(page.locator('#rental')).toHaveAttribute('open','');});
+
+test('homepage search suggests services and opens full results',async({page})=>{await page.goto('/');const box=page.locator('.hero-search input');await box.fill('rent');await expect(page.locator('.hero-results a').first()).toContainText('Rental agreement');await box.fill('passprt');await expect(page.locator('.hero-results a').first()).toContainText('Passport');await box.press('Enter');await expect(page).toHaveURL(/\/services\/\?q=passprt/);await expect(page.locator('#service-search')).toHaveValue('passprt');await expect(page.locator('.svc-list .svc').first()).toContainText('Passport');await page.goto('/');await expect(page.locator('.hero-quick a')).toHaveCount(5);await expect(page.locator('.hero-quick a').first()).toContainText('₹999');});

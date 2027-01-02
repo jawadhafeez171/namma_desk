@@ -1,5 +1,5 @@
 'use client';
-import { useDeferredValue, useRef, useState } from 'react';
+import { useDeferredValue, useRef, useState, useSyncExternalStore } from 'react';
 import { BriefcaseBusiness, GraduationCap, House, Search, Users, X, type LucideIcon } from 'lucide-react';
 import { services } from '@/lib/services';
 import { groupOf, groups, extraOf, purposes, search, type Group, type Purpose } from '@/lib/catalogue';
@@ -8,6 +8,7 @@ import { ServiceList } from './service-row';
 import { useLang } from './lang';
 
 type Filter = 'All' | Group | Purpose;
+const noSubscribe = () => () => {};
 const purposeIcons: Record<Purpose, LucideIcon> = { Education: GraduationCap, Employment: BriefcaseBusiness, Housing: House, Family: Users };
 const suggestions = ['Rent agreement', 'Income', 'Caste', 'ಜನನ'];
 
@@ -18,7 +19,10 @@ const suggestions = ['Rent agreement', 'Income', 'Caste', 'ಜನನ'];
 export function Directory() {
  const lang = useLang();
  const kn = lang === 'kn';
- const [query, setQuery] = useState('');
+ // A search started on the homepage arrives as ?q=… and opens here with its results, until the visitor types.
+ const fromUrl = useSyncExternalStore(noSubscribe, () => new URLSearchParams(location.search).get('q') ?? '', () => '');
+ const [typed, setQuery] = useState<string | null>(null);
+ const query = typed ?? fromUrl;
  const [filter, setFilter] = useState<Filter>('All');
  const deferred = useDeferredValue(query);
  const inputRef = useRef<HTMLInputElement>(null);

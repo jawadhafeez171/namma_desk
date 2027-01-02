@@ -1,10 +1,12 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Info, LockKeyhole, MapPinned, ReceiptIndianRupee, Truck, UserRoundCheck, type LucideIcon } from 'lucide-react';
 import { ContactButtons } from '@/components/contact';
 import { PopularServices } from '@/components/popular-services';
 import { HeroImage } from '@/components/hero-image';
 import { Accordion, Place } from '@/components/ui';
-import { services, phone, email } from '@/lib/services';
+import { services, servicePrice, money, phone, email } from '@/lib/services';
+import { HeroSearch } from '@/components/hero-search';
 import { T } from '@/components/t';
 export const metadata={alternates:{canonical:'/'},openGraph:{url:'/'}};
 
@@ -33,6 +35,15 @@ const faqs: [string, string][] = [
 ];
 
 
+/** Quick links under the hero search, with live prices. */
+const quick = ([
+ ['rental-agreement', 'Rent agreement', 'ಬಾಡಿಗೆ ಒಪ್ಪಂದ'],
+ ['notarised-affidavit', 'Affidavit', 'ಅಫಿಡವಿಟ್'],
+ ['birth-certificate', 'Birth certificate', 'ಜನನ ಪ್ರಮಾಣಪತ್ರ'],
+ ['income-certificate', 'Income certificate', 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ'],
+ ['passport-application', 'Passport', 'ಪಾಸ್‌ಪೋರ್ಟ್'],
+] as const).map(([slug, en, kn]) => { const s = services.find(x => x.slug === slug)!; return { slug, en, kn, fee: servicePrice(s), feeKn: s.from && s.price !== null ? `${money(s.price)} ರಿಂದ` : servicePrice(s) }; });
+
 /** Business details for search engines: who we are, how to reach us, where we work and what we charge. */
 const site = 'https://www.kagazfast.com';
 const businessSchema = [{
@@ -54,12 +65,14 @@ export default function Home() {return <>
  <section className="hero">
   <div className="container hero-grid">
    <div className="hero-copy">
+    <HeroImage/>
     <Place/>
-    <h1><T en="Paperwork made" kn="ದಾಖಲೆ ಕೆಲಸ"/> <span className="accent"><T en="simple." kn="ಸುಲಭ."/></span></h1>
-    <p className="hero-lead"><T en="Get help with certificates, affidavits and rental agreements in Bengaluru." kn="ಬೆಂಗಳೂರಿನಲ್ಲಿ ಪ್ರಮಾಣಪತ್ರಗಳು, ಅಫಿಡವಿಟ್‌ಗಳು ಮತ್ತು ಬಾಡಿಗೆ ಒಪ್ಪಂದಗಳಿಗೆ ಸಹಾಯ ಪಡೆಯಿರಿ."/></p>
+    <h1><T en="Rent agreements, affidavits & certificates," kn="ಬಾಡಿಗೆ ಒಪ್ಪಂದ, ಅಫಿಡವಿಟ್ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳು,"/> <span className="accent"><T en="done for you." kn="ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ."/></span></h1>
+    <p className="hero-lead"><T en="Published prices, the full cost before we start, and doorstep delivery in Bengaluru." kn="ಪ್ರಕಟಿತ ದರಗಳು, ಕೆಲಸಕ್ಕೆ ಮೊದಲೇ ಪೂರ್ಣ ವೆಚ್ಚ, ಮತ್ತು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ವಿತರಣೆ."/></p>
+    <HeroSearch/>
+    <ul className="hero-quick" aria-label="Popular services and prices">{quick.map(q => <li key={q.slug}><Link prefetch={false} href={`/services/${q.slug}/`}><T en={q.en} kn={q.kn}/><span className="hero-quick-fee tabular"><T en={q.fee} kn={q.feeKn}/></span></Link></li>)}</ul>
     <ContactButtons className="hero-contact"/>
    </div>
-   <HeroImage/>
   </div>
  </section>
 
@@ -82,6 +95,8 @@ export default function Home() {return <>
 
  <section className="band" aria-labelledby="why-title"><div className="container section">
   <h2 id="why-title" className="section-title"><T en="Why KagazFast" kn="ಕಾಗಜ್‌ಫಾಸ್ಟ್ ಏಕೆ"/></h2>
+  {/* Phones only: the full doorstep photo, which the hero shows as a thumbnail there. */}
+  <figure className="why-photo"><Image src="/images/doorstep-768.webp" sizes="100vw" width={1080} height={608} loading="lazy" alt="A KagazFast courier handing a document envelope to a customer at her front door"/></figure>
   <ul className="reasons">
    {reasons.map(([Icon,title,text])=><li key={title}><span className="reason-icon" aria-hidden="true"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div></li>)}
    <li className="independent"><Info size={20} aria-hidden="true"/><div><h3>Independent and private</h3><p>KagazFast is a private paperwork service with no link to any government department. We don’t issue certificates. The issuing office decides every application.</p></div></li>
