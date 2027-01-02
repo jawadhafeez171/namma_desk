@@ -133,7 +133,34 @@ input{caret-color:var(--teal)}
 .hero-quick a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid var(--mint-line);border-radius:999px;background:var(--canvas);font-size:.875rem;font-weight:650;color:var(--ink);transition:border-color .15s}
 .hero-quick-fee{font-weight:700;color:var(--teal)}
 @media(hover:hover){.hero-quick a:hover{border-color:var(--teal)}}
+.hero-quick a:active{transform:scale(.96)}
+.hero-quick a{transition:border-color .15s,transform .12s var(--ease)}
+@media(prefers-reduced-motion:no-preference){
+ .hero-quick li{animation:chip-in .4s var(--ease) both}
+ .hero-quick li:nth-child(2){animation-delay:.06s}.hero-quick li:nth-child(3){animation-delay:.12s}.hero-quick li:nth-child(4){animation-delay:.18s}.hero-quick li:nth-child(5){animation-delay:.24s}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:767px){
+ /* On phones the row scrolls sideways: one small nudge shows there is more. */
+ .hero-quick li{animation:chip-in .4s var(--ease) both,chip-nudge .9s 1.6s var(--ease)}
+}
+@keyframes chip-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes chip-nudge{0%,100%{translate:0}45%{translate:-28px}}
 .hero-contact{display:flex;margin-top:18px}
+/* Phones: the paper plane illustration sits top-right and the headline wraps beside it, like the services page folder. */
+.hero-plane{position:relative;float:right;width:112px;height:96px;margin:-4px -4px 4px 10px}
+.hero-plane-trail{position:absolute;inset:0;width:100%;height:100%;color:var(--teal);opacity:.7}
+.hero-plane-img{position:absolute;right:0;top:0;width:74%;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 8px 10px rgb(23 23 23 / .14))}
+.hero-search,.hero-quick{clear:both}
+@media(min-width:768px){.hero-plane{display:none}}
+/* Motion: the trail draws itself, the plane arrives at its end, then bobs gently now and then. */
+.hero-plane-reveal{stroke-dasharray:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){
+ .hero-plane-reveal{animation:trail-draw .9s .15s cubic-bezier(.4,0,.2,1) both}
+ .hero-plane-img{animation:plane-in .6s .8s var(--ease) both,plane-bob 5s 1.6s ease-in-out infinite}
+}
+@keyframes trail-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes plane-in{from{opacity:0;transform:translate(-22px,18px) rotate(-14deg) scale(.85)}}
+@keyframes plane-bob{0%,70%,100%{transform:rotate(-6deg) translateY(0)}82%{transform:rotate(-4deg) translateY(-3px)}}
 /* Phones: no photo in the hero; the full photo appears in “Why KagazFast”. */
 .hero-media{display:none;overflow:hidden;background:var(--mint)}
 .hero-media img{display:block;width:100%;height:auto;object-fit:cover}
@@ -171,7 +198,8 @@ input{caret-color:var(--teal)}
 .svc-name{display:block;font-size:1.0625rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere}
 .svc-fee{display:block;margin-top:2px;font-size:.8125rem;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
 .svc-chevron{color:var(--ink);transition:transform .15s var(--ease)}
-@media(hover:hover){.svc:hover{background:#e2f2ee}.svc:hover .svc-chevron{transform:translateX(3px)}}
+.svc-icon{transition:transform .2s var(--ease)}
+@media(hover:hover){.svc:hover{background:#e2f2ee}.svc:hover .svc-chevron{transform:translateX(3px)}.svc:hover .svc-icon{transform:translateY(-2px) scale(1.06)}}
 .svc-group h2,.results-title{margin:28px 0 14px;font-size:1.625rem;font-weight:800;letter-spacing:-.03em}
 .results-title{font-size:1.25rem}
 .section.popular{padding-top:28px}
@@ -196,6 +224,12 @@ input{caret-color:var(--teal)}
 
 /* Numbered steps: mint rows with a teal ring around the number. */
 .num-steps{display:grid;gap:10px}
+/* Homepage steps: a teal line joins the number circles. Where the browser supports scroll-driven animation it draws in,
+   and each circle fills, as the steps scroll into view. */
+.flow li{position:relative}
+.flow li:not(:last-child)::after,.flow li:not(:first-child)::before{content:'';position:absolute;left:35px;width:2px;background:var(--teal);opacity:.55;transform-origin:top}
+.flow li:not(:last-child)::after{top:calc(50% + 20px);bottom:-10px}
+.flow li:not(:first-child)::before{top:0;height:calc(50% - 20px)}
 .num-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--mint)}
 .num{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--teal);border-radius:50%;font-size:1.0625rem;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
 .num-steps h3{font-size:1.0625rem;font-weight:700;line-height:1.3}
@@ -465,7 +499,7 @@ input{caret-color:var(--teal)}
  .page-head h1{font-size:2.75rem}
  .page-art{width:200px}
  .num-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
- .num-steps li{align-items:start;grid-template-columns:1fr;padding:20px}
+ .num-steps li{align-items:start;align-content:start;grid-template-columns:1fr;padding:20px}
  .service-page .num-steps{grid-template-columns:1fr}
  .service-page .num-steps li{grid-template-columns:40px minmax(0,1fr);align-items:center}
  .price-art{width:180px}
@@ -554,7 +588,7 @@ input{caret-color:var(--teal)}
  .accordion details::details-content{transition:none}
 }
 
-@media(max-width:359px){.search input::placeholder{font-size:.875rem}.search{padding-left:12px}}
+@media(max-width:359px){.search input::placeholder{font-size:.875rem}.search{padding-left:12px}.hero-plane{width:84px;height:72px;margin-left:6px}.hero h1{font-size:1.75rem}}
 .final-cta{max-width:calc(1280px - var(--pad) * 2)}
 /* Small desktops (1024–1279px): the logo never shrinks; the location pill gives way and the nav tightens. */
 @media(min-width:1024px){.brand-block,.brand{flex-shrink:0}}
@@ -573,3 +607,18 @@ input{caret-color:var(--teal)}
  .hero-contact{margin-top:20px;max-width:400px}
  .hero-contact .btn{min-height:52px}
 }
+@media(min-width:768px){
+ .flow li:not(:last-child)::after,.flow li:not(:first-child)::before{width:auto;height:2px;transform-origin:left}
+ .flow li:not(:last-child)::after{top:39px;bottom:auto;left:60px;right:-12px}
+ .flow li:not(:first-child)::before{top:39px;left:0;width:20px;height:2px}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .flow li::after,.flow li::before{animation:flow-y linear both;animation-timeline:view();animation-range:entry 40% cover 45%}
+  .flow .num{animation:num-fill linear both;animation-timeline:view();animation-range:entry 60% cover 40%}
+ }
+ @media(prefers-reduced-motion:no-preference) and (min-width:768px){.flow li::after,.flow li::before{animation-name:flow-x}}
+}
+@keyframes flow-y{from{transform:scaleY(0)}}
+@keyframes flow-x{from{transform:scaleX(0)}}
+@keyframes num-fill{to{background:var(--teal);color:#fff}}

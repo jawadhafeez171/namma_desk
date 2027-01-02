@@ -70,6 +70,8 @@ const word = await cut(isWord).png().toBuffer();
 
 // Header and footer images, sized for 3x screens at the largest size the CSS shows them.
 report('public/brand/kagazfast-mark.webp', await sharp(mark).resize({ height: 120 }).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile('public/brand/kagazfast-mark.webp'));
+// A larger plane for the homepage hero illustration, sharp on high-density phone screens.
+report('public/images/plane.webp', await sharp(mark).resize({ height: 240 }).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile('public/images/plane.webp'));
 report('public/brand/kagazfast-wordmark.webp', await sharp(word).resize({ height: 96 }).webp({ quality: 90, alphaQuality: 100, effort: 6 }).toFile('public/brand/kagazfast-wordmark.webp'));
 
 // Large transparent copies for the link-preview images built by scripts/prepare-og.mjs.

@@ -77,7 +77,7 @@ test('responsive pages have no horizontal overflow',async({page})=>{
 });
 
 test('main pages meet automated WCAG AA checks',async({page})=>{
- for(const route of ['/','/services/','/services/income-certificate/','/services/rental-agreement/','/pricing/','/contact/','/areas/']){await page.goto(route);await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(document.getAnimations().map(a=>a.finished));});const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);}
+ for(const route of ['/','/services/','/services/income-certificate/','/services/rental-agreement/','/pricing/','/contact/','/areas/']){await page.goto(route);await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(document.getAnimations().filter(a=>a.timeline===document.timeline&&a.effect?.getComputedTiming().endTime!==Infinity).map(a=>a.finished));});const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);}
 });
 
 test('every service page keeps its price, contact and caveats',async({page})=>{

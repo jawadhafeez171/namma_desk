@@ -7,6 +7,7 @@ import { HeroImage } from '@/components/hero-image';
 import { Accordion, Place } from '@/components/ui';
 import { services, servicePrice, money, phone, email } from '@/lib/services';
 import { HeroSearch } from '@/components/hero-search';
+import { HeroPlane } from '@/components/hero-plane';
 import { T } from '@/components/t';
 export const metadata={alternates:{canonical:'/'},openGraph:{url:'/'}};
 
@@ -66,6 +67,7 @@ export default function Home() {return <>
   <div className="container hero-grid">
    <div className="hero-copy">
     <HeroImage/>
+    <HeroPlane/>
     <Place/>
     <h1><T en="Rent agreements, affidavits & certificates," kn="ಬಾಡಿಗೆ ಒಪ್ಪಂದ, ಅಫಿಡವಿಟ್ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳು,"/> <span className="accent"><T en="done for you." kn="ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ."/></span></h1>
     <p className="hero-lead"><T en="Published prices, the full cost before we start, and doorstep delivery in Bengaluru." kn="ಪ್ರಕಟಿತ ದರಗಳು, ಕೆಲಸಕ್ಕೆ ಮೊದಲೇ ಪೂರ್ಣ ವೆಚ್ಚ, ಮತ್ತು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ವಿತರಣೆ."/></p>
@@ -85,7 +87,7 @@ export default function Home() {return <>
 
  <section className="section container" aria-labelledby="how-title">
   <h2 id="how-title" className="section-title"><T en="How it works" kn="ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ"/></h2>
-  <ol className="num-steps">
+  <ol className="num-steps flow">
    {steps.map(([en,kn,den,dkn],i)=><li key={en}>
     <span className="num" aria-hidden="true">{i+1}</span>
     <div><h3><T en={en} kn={kn}/></h3><p><T en={den} kn={dkn}/></p></div>
