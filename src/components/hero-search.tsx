@@ -8,8 +8,8 @@ import { search, shortName } from '@/lib/catalogue';
 import { whatsappHref } from './contact';
 import { useLang } from './lang';
 
-const hintsEn = ['Rent agreement', 'Birth certificate', 'Passport', 'Income certificate', 'Affidavit', 'ಜನನ ಪ್ರಮಾಣಪತ್ರ'];
-const hintsKn = ['ಬಾಡಿಗೆ ಒಪ್ಪಂದ', 'ಜನನ ಪ್ರಮಾಣಪತ್ರ', 'ಪಾಸ್‌ಪೋರ್ಟ್', 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ', 'Rent agreement'];
+const hintsEn = ['Birth certificate', 'Death certificate', 'Passport', 'Succession certificate', 'Income certificate', 'ಜನನ ಪ್ರಮಾಣಪತ್ರ'];
+const hintsKn = ['ಜನನ ಪ್ರಮಾಣಪತ್ರ', 'ಮರಣ ಪ್ರಮಾಣಪತ್ರ', 'ಪಾಸ್‌ಪೋರ್ಟ್', 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ', 'Birth certificate'];
 
 /**
  * Types example searches into the placeholder, one after another, so visitors see what they can look for.

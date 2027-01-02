@@ -38,12 +38,12 @@ const faqs: [string, string][] = [
 
 /** Quick links under the hero search, with live prices. */
 const quick = ([
- ['rental-agreement', 'Rent agreement', 'ಬಾಡಿಗೆ ಒಪ್ಪಂದ'],
- ['notarised-affidavit', 'Affidavit', 'ಅಫಿಡವಿಟ್'],
  ['birth-certificate', 'Birth certificate', 'ಜನನ ಪ್ರಮಾಣಪತ್ರ'],
+ ['death-certificate', 'Death certificate', 'ಮರಣ ಪ್ರಮಾಣಪತ್ರ'],
+ ['succession-certificate', 'Succession certificate', 'ಉತ್ತರಾಧಿಕಾರ ಪ್ರಮಾಣಪತ್ರ'],
  ['income-certificate', 'Income certificate', 'ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ'],
  ['passport-application', 'Passport', 'ಪಾಸ್‌ಪೋರ್ಟ್'],
-] as const).map(([slug, en, kn]) => { const s = services.find(x => x.slug === slug)!; return { slug, en, kn, fee: servicePrice(s), feeKn: s.from && s.price !== null ? `${money(s.price)} ರಿಂದ` : servicePrice(s) }; });
+] as const).map(([slug, en, kn]) => { const s = services.find(x => x.slug === slug)!; return { slug, en, kn, fee: servicePrice(s), feeKn: s.price === null ? 'ದರ ಬದಲಾಗುತ್ತದೆ' : s.from ? `${money(s.price)} ರಿಂದ` : servicePrice(s) }; });
 
 /** Business details for search engines: who we are, how to reach us, where we work and what we charge. */
 const site = 'https://www.kagazfast.com';
@@ -69,8 +69,8 @@ export default function Home() {return <>
     <HeroImage/>
     <HeroPlane/>
     <Place/>
-    <h1><T en="Rent agreements, affidavits & certificates," kn="ಬಾಡಿಗೆ ಒಪ್ಪಂದ, ಅಫಿಡವಿಟ್ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳು,"/> <span className="accent"><T en="done for you." kn="ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ."/></span></h1>
-    <p className="hero-lead"><T en="Published prices, the full cost before we start, and doorstep delivery in Bengaluru." kn="ಪ್ರಕಟಿತ ದರಗಳು, ಕೆಲಸಕ್ಕೆ ಮೊದಲೇ ಪೂರ್ಣ ವೆಚ್ಚ, ಮತ್ತು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮನೆ ಬಾಗಿಲಿಗೆ ವಿತರಣೆ."/></p>
+    <h1><T en="Certificates, corrections & applications," kn="ಪ್ರಮಾಣಪತ್ರಗಳು, ತಿದ್ದುಪಡಿಗಳು ಮತ್ತು ಅರ್ಜಿಗಳು,"/> <span className="accent"><T en="done for you." kn="ನಾವೇ ಮಾಡಿಕೊಡುತ್ತೇವೆ."/></span></h1>
+    <p className="hero-lead"><T en="Tell us what you need. We take care of the paperwork and deliver it to your door in Bengaluru." kn="ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು ತಿಳಿಸಿ. ದಾಖಲೆ ಕೆಲಸವನ್ನು ನಾವು ನೋಡಿಕೊಂಡು, ಬೆಂಗಳೂರಿನಲ್ಲಿ ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ ತಲುಪಿಸುತ್ತೇವೆ."/></p>
     <HeroSearch/>
     <ul className="hero-quick" aria-label="Popular services and prices">{quick.map(q => <li key={q.slug}><Link prefetch={false} href={`/services/${q.slug}/`}><T en={q.en} kn={q.kn}/><span className="hero-quick-fee tabular"><T en={q.fee} kn={q.feeKn}/></span></Link></li>)}</ul>
     <ContactButtons className="hero-contact" number/>
